@@ -233,7 +233,7 @@ button:disabled{cursor:default}
 .sonuccuk:has(small){flex-wrap:nowrap;justify-content:space-between}.sonuccuk:has(small) p{flex:1;min-width:0}.sonuccuk:has(small) .dugme{flex:none}
 .sonuccuk p small{display:block;font-size:19px;line-height:26px;font-weight:400;max-width:78ch;margin-top:2px}
 
-.kunye{font-size:14px;line-height:20px;color:var(--ink2);text-align:center;margin-top:12px}
+.kunye{position:absolute;left:0;right:0;bottom:0;font-size:13px;line-height:18px;color:var(--ink);text-align:center}
 /* Beraberlik yarışı */
 #e-yaris{padding-block:16px 12px;gap:12px}
 .yust{min-height:min(19vh,150px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -368,8 +368,8 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
       </div>
       <button class="tasdugme oyma koyu" id="b-basla" data-tas="sari">Oyuna başla</button>
       <button class="dugme" id="devam" hidden>Yarıda kalan oyuna dön</button>
-      <p class="kunye">Soru seslendirmesi: elevenlabs.io</p>
     </div>
+    <p class="kunye">Soru seslendirmesi: elevenlabs.io</p>
   </section>
 
   <section class="ekran" id="e-lobi" hidden>
