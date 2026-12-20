@@ -43,7 +43,7 @@ button:disabled{cursor:default}
 #sahne,#sahne>svg.tepe{position:absolute;inset:0;width:100%;height:100%}
 #sahne{overflow:hidden}
 .gunes{position:absolute;left:79%;top:27%;width:15vh;height:15vh;border-radius:50%;background:#f7dd92}
-[data-ekran=oyun] .gunes{visibility:hidden}
+[data-ekran=oyun] .gunes,[data-ekran=oyun] .bulut{visibility:hidden}
 .bulut{position:absolute;overflow:visible;width:20vh}
 .direk{position:absolute;top:0;bottom:0;width:var(--post);z-index:6;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;background-size:100% 100%;transition:transform .7s var(--ease);pointer-events:none}
 .direk.sol{left:0}.direk.sag{right:0}
@@ -178,6 +178,7 @@ button:disabled{cursor:default}
 .yan .simge{--s:min(14vh,112px);margin:0 auto 12px}
 .yan h2{font:400 clamp(24px,3vw,40px)/1.2 var(--tas);overflow-wrap:anywhere}
 .yan p{font-size:18px;color:var(--ink2)}
+#gerial{margin-top:12px}
 .minik{display:flex;justify-content:center;width:100%;height:30%;min-height:0;margin-bottom:1vh}
 .minik .cocuk{width:auto;height:100%;min-width:0;flex:0 1 auto;aspect-ratio:200/260}
 
@@ -187,7 +188,11 @@ button:disabled{cursor:default}
 .sust.koyu{color:#33270a}
 .sust .kim{font-weight:600;font-size:22px;line-height:28px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sust .kim small{display:block;font-size:16px;font-weight:500}
-.sayac{margin-left:auto;position:relative;width:88px;height:88px;flex:none;background:var(--paper);border-radius:50%;color:var(--ink)}
+#dur{margin-left:auto;color:var(--ink);flex:none}
+.kece.duruk>*{visibility:hidden}
+.kece.duruk{position:relative}
+.kece.duruk::after{content:"Süre durdu";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:400 40px/1.2 var(--tas)}
+.sayac{position:relative;width:88px;height:88px;flex:none;background:var(--paper);border-radius:50%;color:var(--ink)}
 .sayac svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .sayac circle{fill:none;stroke-width:8;stroke:var(--paper2)}
 .sayac .dolu{stroke:var(--ink);stroke-dasharray:264}
@@ -247,9 +252,11 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
 #b-bitir[inert]{opacity:.45}
 .fust{margin-bottom:24px}
 .fust h1{font:400 32px/40px var(--tas)}
-.izgara{columns:4 280px;column-gap:16px}
-.foto{position:relative;break-inside:avoid;margin-bottom:16px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:start}
+.foto{position:relative}
 .foto>button:first-child{display:block;width:100%;border-radius:12px;overflow:hidden;background:#cfdad7;min-height:80px}
+.foto p{font-size:15px;line-height:20px;color:var(--ink2);margin:8px 4px 0}
+#b-ad{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);background:rgba(12,28,33,.78);color:#fff;border-radius:12px;padding:8px 16px;font-weight:500}
 .foto img{display:block;width:100%}
 #buyuk{position:absolute;inset:0;z-index:10;background:#0c1c21}
 #buyuk img{width:100%;height:100%;object-fit:contain;display:block}
@@ -367,6 +374,7 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
   <div class="izgara" id="izgara"></div>
   <div id="buyuk" hidden>
     <div id="b-kay" tabindex="0" aria-label="Fotoğraf"><img id="b-img" alt=""></div>
+    <p id="b-ad"></p>
     <button id="b-mod"></button>
     <button id="b-kapat" aria-label="Kapat"><svg class="ik"><use href="#i-x"/></svg></button>
     <button id="b-geri" aria-label="Önceki fotoğraf"><svg class="ik"><use href="#i-sol"/></svg></button>
@@ -815,7 +823,7 @@ function oyunCiz(kirilan){
   $('#tahta').innerHTML=RENKLER.map(z=>{const Z=ZORLUK[z];return `<div class="sutun"><h3>${Z.ad}<small>${puanYaz(Z.puan)} puan</small></h3>${[0,1,2,3,4].map(n=>{const id=z+n,b=oyun.biten[id];
     return b?`<button class="kutu bitti" data-id="${id}" disabled aria-label="${Z.ad} ${n+1}. soru, ${b.d?'doğru':'yanlış'}">${simge(oyun.takimlar[b.t])}${ik(b.d?'tik':'x')}</button>`
     :`<button class="kutu oyma ${Z.koyu?'koyu':''}" data-id="${id}" style='background-image:${TAS[z][n]}' aria-label="${Z.ad} ${n+1}. soru, ${puanYaz(Z.puan)} puan"><b>${n+1}</b>${braille(n+1)}</button>`}).join('')}</div>`}).join('');
-  const t=oyun.takimlar[oyun.sira];$('#sirakim').innerHTML=`${simge(t)}<h2>${esc(t.ad)}</h2><p>Sıra sizde, bir taş seçin</p><p>${kalan()} soru kaldı</p>`;
+  const t=oyun.takimlar[oyun.sira];$('#sirakim').innerHTML=`${simge(t)}<h2>${esc(t.ad)}</h2><p>Sıra sizde, bir taş seçin</p><p>${kalan()} soru kaldı</p>${oyun.onceki?'<button class="dugme" id="gerial">Son soruyu geri al</button>':''}`;
   if(kirilan&&!sakin)kir(kirilan);
 }
 function kir(id){ // çözülen taş parçalanıp dökülür
@@ -824,6 +832,9 @@ function kir(id){ // çözülen taş parçalanıp dökülür
     p.animate([{transform:'none',opacity:1},{transform:`translate(${(x-1)*90}%,${-40+y*20}%) rotate(${(x-1)*40}deg)`,opacity:1,offset:.35},{transform:`translate(${(x-1)*190}%,420%) rotate(${(x-1)*160+30}deg)`,opacity:0}],{duration:850+i*25,easing:'cubic-bezier(.3,.1,.7,1)',fill:'forwards'}).onfinish=()=>p.remove()}
 }
 $('#tahta').onclick=e=>{const k=e.target.closest('.kutu');if(k&&!k.disabled)soruAc(k.dataset.id)};
+$('#sirakim').onclick=async e=>{if(!e.target.closest('#gerial'))return;const o=oyun.onceki,z=ZORLUK[o.id.slice(0,-1)];
+  if(!await sor('Son soru geri alınsın mı?',`${z.ad} ${+o.id.slice(-1)+1}. soru yeniden açılır, puanlar ve sıra o sorudan önceki haline döner.`,'Geri al'))return;
+  oyun.takimlar.forEach((t,i)=>t.puan=o.puan[i]);oyun.sira=o.sira;delete oyun.biten[o.id];oyun.onceki=null;kaydet();oyunCiz()};
 $('#b-bitir').onclick=async()=>{const k=kalan();if(await sor('Yarışma bitsin mi?',`${k} soru açılmadı. Şu anki puanlara göre kazanan açıklanır.`,'Yarışmayı bitir'))bitir()};
 
 /* ---------- Soru ---------- */
@@ -834,13 +845,13 @@ function soruAc(id){
   const el=$('#soru');
   el.style.setProperty('--zemin',Z.zemin);
   el.innerHTML=`<div class="sust ${Z.koyu?'koyu':''}" style="--s:64px"><div id="kim" style="display:contents">${simge(t)}</div><div class="kim"><span>${esc(t.ad)}</span><small>${Z.ad} soru, ${puanYaz(Z.puan)} puan</small></div>
-    <div class="sayac" id="sayac" role="timer"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42"/><circle class="dolu" cx="48" cy="48" r="42"/></svg><b></b></div></div>
+    <button class="dugme" id="dur">Süreyi durdur</button><div class="sayac" id="sayac" role="timer"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42"/><circle class="dolu" cx="48" cy="48" r="42"/></svg><b></b></div></div>
     <div class="pano"><div class="kece"><div class="kagit"><div>${q.gorsel?`<img src="${esc(q.gorsel)}" alt="">`:''}<p class="${q.soru.includes('\n')?'cokluk':''}">${esc(q.soru)}</p></div></div>
     ${q.secenekler?`<div class="kartlar ${q.secenekler.some(s=>s.length>38)?'uzun':''}">${q.secenekler.map((s,i)=>`<button class="kart" data-h="${H[i]}"><span class="hf">${H[i]}${braille(H[i])}</span><span>${esc(s)}</span></button>`).join('')}</div>`:''}
     <div class="sonuccuk" id="sonuccuk" aria-live="polite"></div></div></div>`;
   el.querySelector('.pano').style.backgroundImage=PANO;el.hidden=false;$('.alan').inert=$('#b-bitir').inert=true;ustKoy();
   el.querySelectorAll('.kart').forEach(k=>k.onclick=()=>cevapla(k.dataset.h));
-  hakVer();sigdir();setTimeout(yerlestir,450);
+  $('#dur').onclick=()=>durdur(!say.duruk);hakVer();sigdir();setTimeout(yerlestir,450);
 }
 function sigdir(){ // soru yazısını panoya kaydırmasız sığan en büyük boya getirir
   const k=$('#soru .kece'),y=$('#soru .kagit');if(!k)return;for(let f=52;f>=18;f-=2){y.style.setProperty('--f',f+'px');if(k.scrollHeight<=k.clientHeight)break}}
@@ -850,25 +861,27 @@ const yerlestir=()=>{if(acik&&$('#s-oyun').clientHeight){ustKoy();sigdir()}}; //
 new ResizeObserver(yerlestir).observe($('#s-oyun'));
 $('#e-oyun').addEventListener('animationend',yerlestir);
 function hakVer(){ // süreyi baştan başlatır
-  acik.bekle=false;$$('.kart').forEach(k=>k.disabled=k.classList.contains('yanlis'));
+  $('#dur').hidden=false;say.duruk=false;acik.bekle=false;$$('.kart').forEach(k=>k.disabled=k.classList.contains('yanlis'));
   $('#sonuccuk').innerHTML=acik.q.secenekler?'':`<button class="dugme" data-d="0">${ik('x')}Yanlış</button><button class="dugme" data-d="1">${ik('tik')}Doğru</button>`;
   $$('#sonuccuk [data-d]').forEach(b=>b.onclick=()=>degerlendir(b.dataset.d=='1','Yanlış cevap'));
   say.kalan=oyun.sure*1000;say.ac=true;say.tik=null;sayacCiz();sayacSur();
 }
 const PANO=ahsapUrl(1200,640,false);
 function sayacCiz(){const s=Math.ceil(say.kalan/1000),e=$('#sayac');if(!e)return;e.querySelector('b').textContent=s;e.querySelector('.dolu').style.strokeDashoffset=264*(1-say.kalan/(oyun.sure*1000));e.classList.toggle('az',s<=5);const v=Math.ceil(say.kalan/(s<=5?500:1000))/(s<=5?2:1);if(say.ac&&v>0&&say.tik!==v){say.tik=v;say.yon=!say.yon;Ses.cal(say.yon?'tik':'tak')}}
-function sayacSur(){cancelAnimationFrame(say.raf);clearInterval(say.yedek);if(!say.ac||aktifSekme!='oyun')return;say.son=performance.now();
+function durdur(d){ // durunca soru gizlenir, kimse ek düşünme süresi kazanmaz
+  if(d&&!say.ac)return;say.duruk=d;$('#dur').textContent=d?'Devam et':'Süreyi durdur';$('#soru .kece').classList.toggle('duruk',d);d?sayacDur():sayacSur()}
+function sayacSur(){cancelAnimationFrame(say.raf);clearInterval(say.yedek);if(!say.ac||say.duruk||aktifSekme!='oyun')return;say.son=performance.now();
   const ad=()=>{const n=performance.now();say.kalan=Math.max(0,say.kalan-(n-say.son));say.son=n;sayacCiz();if(say.kalan<=0)sureDoldu()};
   const f=()=>{ad();if(say.ac)say.raf=requestAnimationFrame(f)};say.raf=requestAnimationFrame(f);say.yedek=setInterval(()=>say.ac&&ad(),500)} // pencere arkadayken de saysın
 function sayacDur(){cancelAnimationFrame(say.raf);clearInterval(say.yedek)}
 function sureDoldu(){if(acik&&!acik.bitti&&!acik.bekle)degerlendir(false,'Süre doldu')}
 function cevapla(h){
-  if(!acik||acik.bitti||acik.bekle)return;const k=$(`.kart[data-h=${h}]`);if(!k||k.disabled)return;
+  if(!acik||acik.bitti||acik.bekle||say.duruk)return;const k=$(`.kart[data-h=${h}]`);if(!k||k.disabled)return;
   const d=h===acik.q.dogru;if(!d){k.classList.add('yanlis');k.insertAdjacentHTML('beforeend',ik('x'))}
   degerlendir(d,'Yanlış cevap');
 }
 function degerlendir(d,neden){
-  if(acik.bitti||acik.bekle)return;say.ac=false;sayacDur();$$('.kart').forEach(k=>k.disabled=true);
+  if(acik.bitti||acik.bekle)return;$('#dur').hidden=true;say.ac=false;sayacDur();$$('.kart').forEach(k=>k.disabled=true);
   const acikSik=$$('.kart:not(.yanlis)').length;
   if(d||acik.gonullu||(acik.q.secenekler&&acikSik<2))return kapat(d,neden);
   acik.bekle=true;Ses.cal('yanlis');skorCiz(null,true); // hak gönüllü takıma geçer
@@ -882,6 +895,7 @@ function gonulluSec(i){
 function kapat(d,neden){
   if(acik.bitti)return;acik.bitti=true;acik.bekle=false;const p=ZORLUK[acik.z].puan,q=acik.q,i=acik.takim;
   const dg=q.secenekler&&$(`.kart[data-h=${q.dogru}]`);if(dg){dg.classList.add('dogru');dg.insertAdjacentHTML('beforeend',ik('tik'))}
+  oyun.onceki={id:acik.id,sira:oyun.sira,puan:oyun.takimlar.map(t=>t.puan)};
   if(d)oyun.takimlar[i].puan+=p;skorCiz(i);
   oyun.biten[acik.id]={t:i,d};oyun.sira=(oyun.sira+1)%oyun.takimlar.length;kaydet(); // gönüllü olmak sırayı değiştirmez
   Ses.cal(d?'dogru':'yanlis');
@@ -926,10 +940,10 @@ function konfeti(){
 
 /* ---------- Fotoğraflar ---------- */
 const fotolar=GOMULU;let simdi=0;
-$('#izgara').innerHTML=fotolar.map((f,i)=>`<div class="foto"><button data-ac="${i}" aria-label="${esc(f.ad)}, büyüt"><img src="${f.url}" alt="" decoding="async"></button></div>`).join('');
+$('#izgara').innerHTML=fotolar.map((f,i)=>`<div class="foto"><button data-ac="${i}" aria-label="${esc(f.ad)}, büyüt"><img src="${f.url}" alt="" decoding="async"></button><p>${esc(f.ad)}</p></div>`).join('');
 $('#izgara').onclick=e=>{const b=e.target.closest('button');if(b)fotoAc(+b.dataset.ac)};
 function modKoy(d){$('#buyuk').classList.toggle('doldur',d);$('#b-mod').textContent=d?'Tamamını göster':'Ekranı doldur'}
-async function fotoAc(i){simdi=i;const im=$('#b-img'),k=$('#buyuk');im.src=fotolar[i].url;im.alt=fotolar[i].ad;k.hidden=false;$('#s-foto').classList.add('acik');$('#b-geri').hidden=$('#b-ileri').hidden=fotolar.length<2;
+async function fotoAc(i){simdi=i;const im=$('#b-img'),k=$('#buyuk');im.src=fotolar[i].url;im.alt=$('#b-ad').textContent=fotolar[i].ad;k.hidden=false;$('#s-foto').classList.add('acik');$('#b-geri').hidden=$('#b-ileri').hidden=fotolar.length<2;
   try{await im.decode()}catch{}
   modKoy(true);$('#b-kay').scrollTop=0;$('#b-kay').focus({preventScroll:true})}
 const fotoGit=y=>fotoAc((simdi+y+fotolar.length)%fotolar.length);
