@@ -981,14 +981,14 @@ function yarisTur(){const y=yaris,h=y.harfler[y.tur++%y.harfler.length];y.harf=h
   const b=$('#y-basla');b.textContent='Yeniden göster';b.onclick=()=>goster(y);goster(y)}
 const ornek=h=>$('.ohucre').innerHTML=[1,4,2,5,3,6].map(n=>`<i class="${h&&BHARF[h].includes(n)?'dolu':''}"></i>`).join(''); // harfsiz çağrı bütün noktaları boş çizer
 function goster(y){if(yaris!=y)return;clearTimeout(y.z);y.acik=false;ornek(y.harf);$('#y-basla').disabled=true;$$('.hucre button').forEach(b=>b.disabled=true);$('.ornek p').textContent='Noktaları aklınızda tutun';Ses.cal('sec');
-  y.z=setTimeout(()=>{if(yaris!=y)return;y.acik=true;ornek();$('#y-basla').disabled=false;$$('.hucre button').forEach(b=>b.disabled=false);$('.ornek p').textContent='Şimdi dokunun';Ses.cal('tik')},2500)}
+  y.z=setTimeout(()=>{if(yaris!=y)return;y.acik=true;ornek();$('#y-basla').disabled=false;$$('.hucre button').forEach(b=>b.disabled=false);$('.ornek p').textContent='Şimdi dokunun';Ses.cal('tik')},1200)}
 function nokta(b){const y=yaris;if(!y||!y.acik)return;const i=+b.closest('.kulvar').dataset.k,k=y.t[i],n=b.dataset.n;
   k.n.has(n)?k.n.delete(n):k.n.add(n);b.setAttribute('aria-pressed',k.n.has(n));Ses.cal('dokun');
   if([...k.n].sort().join('')!=BHARF[y.harf])return;
   y.acik=false;k.skor++;const kv=$(`.kulvar[data-k="${i}"]`);kv.classList.add('aldi');kv.querySelectorAll('.kskor i').forEach((e,j)=>e.classList.toggle('dolu',j<k.skor));
   $$('.hucre button').forEach(b=>b.disabled=true);$('#y-basla').disabled=true;ornek(y.harf);Ses.cal('dogru');
   $('.ornek p').textContent=k.skor>2?`Yarışı ${k.t.ad} kazandı`:`${y.harf} harfini ${k.t.ad} aldı`;
-  y.z=setTimeout(()=>{if(yaris!=y)return;if(k.skor<3)return yarisTur();yaris=null;y.son(k.t)},k.skor>2?2200:2000)}
+  y.z=setTimeout(()=>{if(yaris!=y)return;if(k.skor<3)return yarisTur();yaris=null;y.son(k.t)},k.skor>2?1300:800)}
 $('#e-yaris').addEventListener('pointerdown',e=>{const b=e.target.closest('.hucre button');if(b){e.preventDefault();nokta(b)}}); // aynı anda birden çok parmak
 $('#e-yaris').addEventListener('click',e=>{const b=e.target.closest('.hucre button');if(b&&e.detail===0&&e.pointerType!='touch')nokta(b)}); // klavye
 function yarisDene(){const s=karistir(SIMGE_AD),a=karistir(ISIMLER);yarisAc([0,1].map(i=>({ad:a[i],simge:s[i],renk:TAKIM_RENK[i],puan:0})),()=>menu(),true)}

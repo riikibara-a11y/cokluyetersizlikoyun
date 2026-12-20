@@ -65,6 +65,7 @@ def main():
                 print(f"{k} üretilemedi: {e}")
                 break
     var = [k for k in hepsi if (klasor / f"{k}.mp3").exists()]
+    html = sayfa.read_text(encoding="utf8")  # beklerken sayfa değişmiş olabilir
     html, n = re.subn(r"const SES_KAYIT=\[.*?\];", lambda _: f"const SES_KAYIT={json.dumps(var)};", html)
     if n != 1:
         sys.exit("index.html içinde SES_KAYIT satırı bulunamadı")
