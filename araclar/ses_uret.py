@@ -7,7 +7,7 @@
 
 API anahtarı ekranda görünmeden sorulur ve hiçbir yere kaydedilmez.
 """
-import argparse, getpass, json, pathlib, re, sys, urllib.error, urllib.request
+import argparse, getpass, json, pathlib, re, subprocess, sys, urllib.error, urllib.request
 
 API = "https://api.elevenlabs.io/v1/text-to-speech/"
 KOK = pathlib.Path(__file__).resolve().parent.parent
@@ -38,6 +38,18 @@ def uret(metin, ses, anahtar):
         return y.read()
 
 
+def anahtar_sor():
+    while True:
+        a = getpass.getpass("ElevenLabs API anahtarını yapıştırıp Enter'a basın (görünmez): ")
+        if "\x16" in a:  # Windows'ta gizli girişte Ctrl+V yapıştırmaz, yalnızca bu karakteri gönderir
+            a = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard"], capture_output=True, text=True).stdout
+        a = a.strip()
+        if re.fullmatch(r"[A-Za-z0-9_-]{20,}", a):
+            print(f"Anahtar alındı, {len(a)} karakter")
+            return a
+        print(f"Bu bir anahtara benzemiyor ({len(a)} karakter geldi). Anahtarı kopyalayıp yeniden deneyin.")
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--say", action="store_true")
@@ -52,13 +64,15 @@ def main():
     if a.say:
         return
     if is_:
-        anahtar = getpass.getpass("ElevenLabs API anahtarı (yazarken görünmez): ").strip()
+        anahtar = anahtar_sor()
         klasor.mkdir(exist_ok=True)
         for k, m in is_.items():
             try:
                 (klasor / f"{k}.mp3").write_bytes(uret(m, a.ses, anahtar))
                 print("tamam", k)
             except urllib.error.HTTPError as e:
+                if e.code == 401:
+                    print("ElevenLabs bu anahtarı kabul etmedi. Silinmiş, eksik kopyalanmış veya izni kapalı olabilir.")
                 print(f"{k} üretilemedi ({e.code}): {e.read().decode('utf8', 'replace')[:300]}")
                 break
             except OSError as e:
