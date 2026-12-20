@@ -43,7 +43,7 @@ button:disabled{cursor:default}
 #sahne,#sahne>svg.tepe{position:absolute;inset:0;width:100%;height:100%}
 #sahne{overflow:hidden}
 .gunes{position:absolute;left:79%;top:27%;width:15vh;height:15vh;border-radius:50%;background:#f7dd92}
-[data-ekran=oyun] .gunes,[data-ekran=oyun] .bulut{visibility:hidden}
+[data-ekran=oyun] .gunes,[data-ekran=yaris] .gunes,[data-ekran=oyun] .bulut,[data-ekran=yaris] .bulut{visibility:hidden}
 .bulut{position:absolute;overflow:visible;width:20vh}
 .direk{position:absolute;top:0;bottom:0;width:var(--post);z-index:6;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;background-size:100% 100%;transition:transform .7s var(--ease);pointer-events:none}
 .direk.sol{left:0}.direk.sag{right:0}
@@ -63,7 +63,7 @@ button:disabled{cursor:default}
 .kadro>div:nth-child(4){right:calc(var(--post) + 1.4vw)}
 .kadro>div:nth-child(n+3) .cocuk{transform:scaleX(-1)}
 .cocuk{width:100%;height:100%}
-[data-ekran=kapi] .kadro,[data-ekran=lobi] .kadro,[data-ekran=oyun] .kadro,[data-ekran=sonuc] .kadro{visibility:hidden}
+[data-ekran=kapi] .kadro,[data-ekran=lobi] .kadro,[data-ekran=oyun] .kadro,[data-ekran=yaris] .kadro,[data-ekran=sonuc] .kadro{visibility:hidden}
 .bacak1,.bacak2{transform-origin:92px 190px}
 .teker{transform-box:fill-box;transform-origin:center}
 .yuru .bacak1{animation:adim .6s ease-in-out infinite alternate}
@@ -82,7 +82,7 @@ button:disabled{cursor:default}
 .harf{width:var(--t);height:var(--t);background-size:100% 100%;display:grid;place-items:center;font:calc(var(--t)*.5)/1 var(--tas);padding-bottom:calc(var(--t)*.07)}
 .baslik p{font-weight:600;font-size:clamp(18px,3vh,28px);margin-top:8px}
 [data-ekran=giris] .baslik{transform:translateY(13vh) scale(1.22)}
-[data-ekran=kapi] .baslik,[data-ekran=lobi] .baslik,[data-ekran=oyun] .baslik,[data-ekran=sonuc] .baslik{opacity:0;visibility:hidden}
+[data-ekran=kapi] .baslik,[data-ekran=lobi] .baslik,[data-ekran=oyun] .baslik,[data-ekran=yaris] .baslik,[data-ekran=sonuc] .baslik{opacity:0;visibility:hidden}
 .oyma{color:#fff;text-shadow:0 -2px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.35)}
 .oyma.koyu{color:#3d2c02;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 
@@ -188,7 +188,12 @@ button:disabled{cursor:default}
 .sust.koyu{color:#33270a}
 .sust .kim{font-weight:600;font-size:22px;line-height:28px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sust .kim small{display:block;font-size:16px;font-weight:500}
-#dur{margin-left:auto;color:var(--ink);flex:none}
+#dur,#oku{margin-left:0;color:var(--ink);flex:none}.sust .kim{flex:1}
+.seri{display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:17px;color:#a63c0e;font-variant-numeric:tabular-nums}.seri svg{width:22px;height:22px}
+.serikut{position:relative;flex:none;display:flex;align-items:center;gap:8px;background:#fff0c9;color:#5c2206;border-radius:12px;padding:8px 18px 8px 12px;font-weight:600;font-size:22px;animation:patla .45s var(--ease)}
+.serikut svg{width:32px;height:32px}.serikut i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;pointer-events:none}
+@keyframes patla{from{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}}
+#dur{color:var(--ink);flex:none}
 .kece.duruk>*{visibility:hidden}
 .kece.duruk{position:relative}
 .kece.duruk::after{content:"Süre durdu";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:400 40px/1.2 var(--tas)}
@@ -225,8 +230,25 @@ button:disabled{cursor:default}
 .kece :focus-visible{outline-color:#fff}
 .sonuccuk{display:flex;align-items:center;justify-content:center;gap:24px;min-height:48px;color:#fff;font-size:22px;font-weight:600;flex-wrap:wrap}
 .sonuccuk .dugme{color:var(--ink);font-size:18px}
-.sonuccuk p small{display:block;font-size:17px;font-weight:400;max-width:60ch}
+.sonuccuk:has(small){flex-wrap:nowrap;justify-content:space-between}.sonuccuk:has(small) p{flex:1;min-width:0}.sonuccuk:has(small) .dugme{flex:none}
+.sonuccuk p small{display:block;font-size:19px;line-height:26px;font-weight:400;max-width:78ch;margin-top:2px}
 
+/* Beraberlik yarışı */
+#e-yaris{padding-block:16px 12px;gap:12px}
+.yust{min-height:min(19vh,150px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.yust h2{font:400 clamp(28px,5vh,44px)/1.2 var(--tas)}.yust>p{font-size:19px;line-height:26px;max-width:72ch;margin-top:4px}
+.ornek{display:flex;align-items:center;gap:28px}.ornek b{font:400 min(13vh,104px)/1 var(--tas)}.ornek p{font-size:24px;font-weight:600;min-width:12em;text-align:left}
+.ohucre{display:grid;grid-template-columns:1fr 1fr;gap:min(1vh,8px);background:var(--paper);border-radius:12px;padding:min(1.4vh,12px)}
+.ohucre i{width:min(4vh,32px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 3px #b9c6c4}.ohucre i.dolu{background:var(--ink);box-shadow:none}
+.serit{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:repeat(var(--n),minmax(0,360px));justify-content:center;gap:16px}
+.kulvar{min-height:0;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--paper);border-radius:20px;padding:12px;border:4px solid transparent;transition:border-color .15s,background-color .15s}
+.kulvar.aldi{border-color:#3d8b45;background:#e3f3de}
+.kbas{--s:40px;display:flex;align-items:center;gap:10px;max-width:100%;font-weight:600;font-size:18px;line-height:22px}.kbas span:last-child{overflow-wrap:anywhere}
+.dar .kbas{flex-direction:column;gap:6px;font-size:16px;line-height:18px;text-align:center}
+.kskor{display:flex;gap:8px}.kskor i{width:28px;height:10px;border-radius:5px;background:#d5dedc}.kskor i.dolu{background:#3d8b45}
+.hucre{flex:0 1 auto;height:100%;min-height:0;margin-block:auto;display:grid;grid-template:repeat(3,auto)/1fr 1fr;align-content:center;gap:8px;aspect-ratio:2/3;max-width:100%;touch-action:none;user-select:none}
+.hucre button{border-radius:50%;background:#e6ecea;box-shadow:inset 0 0 0 3px #a9b9b6;touch-action:none;min-width:0;width:100%;height:auto;aspect-ratio:1;place-self:center;transition:opacity .15s}
+.hucre button:disabled{opacity:.55}.hucre button[aria-pressed=true]{background:var(--b);box-shadow:inset 0 -5px 0 rgba(0,0,0,.22);opacity:1}
 /* Sonuç */
 .sonuc{justify-content:space-between;padding-top:3vh}
 .kursu{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:12px;width:100%;margin-top:16px}
@@ -291,6 +313,7 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
   .kartlar{gap:12px}.kartlar .kart,.kartlar.uzun .kart{flex-basis:100%;min-height:64px}.kece{padding:24px 16px 16px}.pano{padding:10px}
   .tahta{gap:6px;padding:8px}#s-foto{padding:16px}.baslik{--t:8vw}[data-ekran=giris] .baslik{transform:translateY(16vh)}
   .basamak{width:32%}
+  .sonuccuk:has(small){flex-wrap:wrap}.sonuccuk:has(small) p{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
@@ -365,6 +388,7 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
     </div>
   </section>
   <section id="soru" hidden aria-label="Soru"></section>
+  <section class="ekran" id="e-yaris" hidden></section>
   <section class="ekran sonuc" id="e-sonuc" hidden></section>
   <canvas id="konfeti" hidden></canvas>
 </main>
@@ -423,32 +447,32 @@ const GOMULU=[
    ===================================================================== */
 const SORULAR={
   sari:[
-    {"soru": "Aşağıdaki nedenlerden hangisi, ortaya çıktığı dönem bakımından diğerlerinden farklıdır?", "secenekler": ["Annenin düzensiz beslenmesi", "Genetik anormallikler", "Virüse bağlı enfeksiyonlar", "Kordonun boyna dolanması", "Anneye yönelik fiziksel travma"], "dogru": "D"},
-    {"soru": "Yönetmeliğin 13. maddesine göre birden fazla yetersizliği olan öğrenciler için açılan özel sınıflarda en fazla kaç öğrenci bulunur?", "secenekler": ["4", "6", "8", "10", "12"], "dogru": "A"},
-    {"soru": "Aşağıdakilerden hangisi araçsız bir AAC sistemidir?", "secenekler": ["İletişim panosu", "Resim kartı", "Tablet uygulaması", "Konuşma üreten cihaz", "Yüz ifadesi"], "dogru": "E"},
-    {"soru": "Sharon'ın çoklu yetersizliğinin nedeni nedir?", "secenekler": ["Genetik bir anormallik", "Doğumda oksijensiz kalması", "Bebekken menenjit geçirmesi", "Annesinin geçirdiği enfeksiyon", "Geçirdiği bir kaza"], "dogru": "B"},
-    {"soru": "Çoklu yetersizliği olan bireylerin uygun olmayan davranışları genellikle neden kaynaklanır?", "secenekler": ["Ailenin aşırı koruyucu davranmasından", "İletişim ya da görev becerisi eksikliğinden", "Düzenli kullandıkları ilaçların etkisinden", "Sınıf kurallarının sık sık değişmesinden", "Akranları tarafından dışlanmalarından"], "dogru": "B"},
+    {"soru": "Aşağıdaki nedenlerden hangisi, ortaya çıktığı dönem bakımından diğerlerinden farklıdır?", "secenekler": ["Annenin düzensiz beslenmesi", "Genetik anormallikler", "Virüse bağlı enfeksiyonlar", "Kordonun boyna dolanması", "Anneye yönelik fiziksel travma"], "dogru": "D", "aciklama": "Kordon dolanması doğum sırasında yaşanır. Diğer nedenler doğum öncesi döneme aittir."},
+    {"soru": "Yönetmeliğin 13. maddesine göre birden fazla yetersizliği olan öğrenciler için açılan özel sınıflarda en fazla kaç öğrenci bulunur?", "secenekler": ["4", "6", "8", "10", "12"], "dogru": "A", "aciklama": "Yönetmelik bu sınıfları en fazla 4 öğrenciyle sınırlar. Mevcut az olunca her öğrenciye daha çok zaman kalır."},
+    {"soru": "Aşağıdakilerden hangisi araçsız bir AAC sistemidir?", "secenekler": ["İletişim panosu", "Resim kartı", "Tablet uygulaması", "Konuşma üreten cihaz", "Yüz ifadesi"], "dogru": "E", "aciklama": "Yüz ifadesi için kişinin kendi bedeni yeter. Diğer dördü pano, kart veya cihaz gibi bir araç ister."},
+    {"soru": "Sharon'ın çoklu yetersizliğinin nedeni nedir?", "secenekler": ["Genetik bir anormallik", "Doğumda oksijensiz kalması", "Bebekken menenjit geçirmesi", "Annesinin geçirdiği enfeksiyon", "Geçirdiği bir kaza"], "dogru": "B", "aciklama": "Sharon doğum sırasında oksijensiz kalmıştır. Oksijensizlik beyinde hasar bırakarak birden çok gelişim alanını etkileyebilir."},
+    {"soru": "Çoklu yetersizliği olan bireylerin uygun olmayan davranışları genellikle neden kaynaklanır?", "secenekler": ["Ailenin aşırı koruyucu davranmasından", "İletişim ya da görev becerisi eksikliğinden", "Düzenli kullandıkları ilaçların etkisinden", "Sınıf kurallarının sık sık değişmesinden", "Akranları tarafından dışlanmalarından"], "dogru": "B", "aciklama": "Kişi isteğini anlatamadığında veya görevi nasıl yapacağını bilmediğinde bunu davranışıyla gösterebilir."},
   ],
   yesil:[
-    {"soru": "Sunumun başında verilen tanıma göre hangi birliktelik çoklu yetersizlik sayılmaz?", "secenekler": ["Zihin yetersizliği ve körlük", "Zihin yetersizliği ve ortopedik yetersizlik", "İşitme yetersizliği ve görme yetersizliği", "Zihin yetersizliği ve işitme yetersizliği", "Görme yetersizliği ve bedensel yetersizlik"], "dogru": "C"},
-    {"soru": "Azdan çoğa ipucu yönteminde öğretmen hangi sırayı izler?", "secenekler": ["Sözel ipucu, doğru yanıtı gösterme, fiziksel yönlendirme", "Sözel ipucu, fiziksel yönlendirme, doğru yanıtı gösterme", "Doğru yanıtı gösterme, sözel ipucu, fiziksel yönlendirme", "Fiziksel yönlendirme, doğru yanıtı gösterme, sözel ipucu", "Doğru yanıtı gösterme, fiziksel yönlendirme, sözel ipucu"], "dogru": "A"},
-    {"soru": "Sunuma göre etiketlemenin olumlu sayılabilecek yönü hangisidir?", "secenekler": ["Çocuğun akranlarınca kabulünü kolaylaştırması", "Bireyin başarı beklentisini yükseltmesi", "Çocuğun sahip olduğu durumu açıklaması", "Çocuğun güçlü yönlerini göstermesi", "Uzmanlara yol izlemede ışık tutması"], "dogru": "E"},
-    {"soru": "Öğretmen adaylarının staj başında öğrencilerden çekinmesinde hangisi etkili olmuştur?", "secenekler": ["Sınıfların etkinlik yapmaya elverişli olmaması", "Teorik derslerin uygulamayla desteklenmemesi", "Öğrencilerin beklenenden yavaş öğrenmesi", "Daha önce böyle bir deneyim yaşamamaları", "Okul ortamının öğrencilere uygun olmaması"], "dogru": "D"},
-    {"soru": "Serebral palside görülen hareket ve duruş bozukluğunun temelinde hangisi vardır?", "secenekler": ["Kas liflerinin zamanla yıkıma uğraması", "Omurilik kanalının tam kapanmaması", "Gelişmekte olan beynin hasar görmesi", "Doğumda kola giden sinirlerin zedelenmesi", "Sinir liflerini saran kılıfın bozulması"], "dogru": "C"},
+    {"soru": "Sunumun başında verilen tanıma göre hangi birliktelik çoklu yetersizlik sayılmaz?", "secenekler": ["Zihin yetersizliği ve körlük", "Zihin yetersizliği ve ortopedik yetersizlik", "İşitme yetersizliği ve görme yetersizliği", "Zihin yetersizliği ve işitme yetersizliği", "Görme yetersizliği ve bedensel yetersizlik"], "dogru": "C", "aciklama": "Sunumdaki tanım, işitme ve görme yetersizliğinin birlikte görülmesini kapsamaz. Bu birliktelik ayrı bir grup sayılır."},
+    {"soru": "Azdan çoğa ipucu yönteminde öğretmen hangi sırayı izler?", "secenekler": ["Sözel ipucu, doğru yanıtı gösterme, fiziksel yönlendirme", "Sözel ipucu, fiziksel yönlendirme, doğru yanıtı gösterme", "Doğru yanıtı gösterme, sözel ipucu, fiziksel yönlendirme", "Fiziksel yönlendirme, doğru yanıtı gösterme, sözel ipucu", "Doğru yanıtı gösterme, fiziksel yönlendirme, sözel ipucu"], "dogru": "A", "aciklama": "Yardım en azdan başlar, gerektikçe artar: önce söylenir, sonra gösterilir, en son fiziksel olarak yönlendirilir."},
+    {"soru": "Sunuma göre etiketlemenin olumlu sayılabilecek yönü hangisidir?", "secenekler": ["Çocuğun akranlarınca kabulünü kolaylaştırması", "Bireyin başarı beklentisini yükseltmesi", "Çocuğun sahip olduğu durumu açıklaması", "Çocuğun güçlü yönlerini göstermesi", "Uzmanlara yol izlemede ışık tutması"], "dogru": "E", "aciklama": "Etiket, uzmanlara hangi yolu izleyeceklerini gösterebilir. Çocuğun kendisini veya güçlü yönlerini anlatmaz."},
+    {"soru": "Öğretmen adaylarının staj başında öğrencilerden çekinmesinde hangisi etkili olmuştur?", "secenekler": ["Sınıfların etkinlik yapmaya elverişli olmaması", "Teorik derslerin uygulamayla desteklenmemesi", "Öğrencilerin beklenenden yavaş öğrenmesi", "Daha önce böyle bir deneyim yaşamamaları", "Okul ortamının öğrencilere uygun olmaması"], "dogru": "D", "aciklama": "Çekinmenin kaynağı öğrenciler değil, adayların deneyimsizliğidir. Daha önce böyle bir ortamda bulunmamışlardır."},
+    {"soru": "Serebral palside görülen hareket ve duruş bozukluğunun temelinde hangisi vardır?", "secenekler": ["Kas liflerinin zamanla yıkıma uğraması", "Omurilik kanalının tam kapanmaması", "Gelişmekte olan beynin hasar görmesi", "Doğumda kola giden sinirlerin zedelenmesi", "Sinir liflerini saran kılıfın bozulması"], "dogru": "C", "aciklama": "Serebral palsi, gelişmekte olan beynin hasar görmesiyle oluşur. Diğer şıklar kas, omurilik ve sinirlerle ilgili başka durumları anlatır."},
   ],
   kirmizi:[
-    {"soru": "Çoklu yetersizliği olan bireylerin nüfustaki oranını kestirmek neden güçtür?", "secenekler": ["Okul çağındaki nüfus sürekli değiştiği için", "Evrensel bir tanı ölçütü bulunmadığı için", "Aileler tanı sürecine katılmak istemediği için", "Sağlık raporları kurumlarla paylaşılmadığı için", "Araştırmalar yalnızca OSB'li çocukları kapsadığı için"], "dogru": "B"},
-    {"soru": "Antalya'daki RAM araştırmasına göre değerlendirme süresini etkileyen etmenler arasında en sık görülen hangisidir?", "secenekler": ["Araçların bireye uygun olmaması", "Aileden alınan bilginin eksik kalması", "Öğretmenin alan eğitiminin olmaması", "Tıbbi tanı ile eğitsel tanının çelişmesi", "Bireyin tepki vermemesi ya da geç vermesi"], "dogru": "E"},
-    {"soru": "Uzaktan eğitim araştırmasında öğretmenlerin en düşük oranda dile getirdiği görüş hangisidir?", "secenekler": ["Sınıftakine benzer bir etkileşim kurmanın zorluğu", "Öğrencilerin teknolojiye ulaşmakta güçlük çekmesi", "İyi planlandığında iyi bir seçenek olması", "Teknoloji kullanma becerisinin gelişmesi", "Yetersizlik düzeyi arttıkça daha çok zorlanılması"], "dogru": "A"},
-    {"soru": "Öğretmenlerin metaforları en çok hangi kategoride toplanmıştır?", "secenekler": ["Eğitimi zor ve sabır gerektirir", "Eğitimlerinin iyi planlanması", "Bireysel farklılık", "Yoğun ilgi ve destek gereksinimi", "Eğitim önemlidir"], "dogru": "C"},
-    {"soru": "Nefes alıp verme ve uzun süreli bakma gibi iletişim yolları için hangisi söylenebilir?", "secenekler": ["Düşük teknoloji sistemleri arasında yer alır", "Sembolik iletişimin ilk basamağını oluşturur", "Herkesçe bilinen ortak anlamlar taşır", "Kişiden kişiye değişen ögeler içerebilir", "Konuşma becerisi kazanılınca ortadan kalkar"], "dogru": "D"},
+    {"soru": "Çoklu yetersizliği olan bireylerin nüfustaki oranını kestirmek neden güçtür?", "secenekler": ["Okul çağındaki nüfus sürekli değiştiği için", "Evrensel bir tanı ölçütü bulunmadığı için", "Aileler tanı sürecine katılmak istemediği için", "Sağlık raporları kurumlarla paylaşılmadığı için", "Araştırmalar yalnızca OSB'li çocukları kapsadığı için"], "dogru": "B", "aciklama": "Ölçütler değişince aynı birey bir yerde sayılır, başka bir yerde sayılmaz. Bu yüzden oranları karşılaştırmak zorlaşır."},
+    {"soru": "Antalya'daki RAM araştırmasına göre değerlendirme süresini etkileyen etmenler arasında en sık görülen hangisidir?", "secenekler": ["Araçların bireye uygun olmaması", "Aileden alınan bilginin eksik kalması", "Öğretmenin alan eğitiminin olmaması", "Tıbbi tanı ile eğitsel tanının çelişmesi", "Bireyin tepki vermemesi ya da geç vermesi"], "dogru": "E", "aciklama": "Araştırmada en sık bu etmen görülmüştür. Birey tepki vermediğinde veya geç verdiğinde değerlendirme uzar."},
+    {"soru": "Uzaktan eğitim araştırmasında öğretmenlerin en düşük oranda dile getirdiği görüş hangisidir?", "secenekler": ["Sınıftakine benzer bir etkileşim kurmanın zorluğu", "Öğrencilerin teknolojiye ulaşmakta güçlük çekmesi", "İyi planlandığında iyi bir seçenek olması", "Teknoloji kullanma becerisinin gelişmesi", "Yetersizlik düzeyi arttıkça daha çok zorlanılması"], "dogru": "A", "aciklama": "Araştırmada en düşük oran bu görüştedir. Diğer dört görüşü daha çok öğretmen dile getirmiştir."},
+    {"soru": "Öğretmenlerin metaforları en çok hangi kategoride toplanmıştır?", "secenekler": ["Eğitimi zor ve sabır gerektirir", "Eğitimlerinin iyi planlanması", "Bireysel farklılık", "Yoğun ilgi ve destek gereksinimi", "Eğitim önemlidir"], "dogru": "C", "aciklama": "Metaforlar en çok bireysel farklılık kategorisinde toplanmıştır. Bu kategori her öğrencinin kendine özgü olduğunu anlatır."},
+    {"soru": "Nefes alıp verme ve uzun süreli bakma gibi iletişim yolları için hangisi söylenebilir?", "secenekler": ["Düşük teknoloji sistemleri arasında yer alır", "Sembolik iletişimin ilk basamağını oluşturur", "Herkesçe bilinen ortak anlamlar taşır", "Kişiden kişiye değişen ögeler içerebilir", "Konuşma becerisi kazanılınca ortadan kalkar"], "dogru": "D", "aciklama": "Bu yolların herkesçe bilinen ortak bir anlamı yoktur. Ne anlattıklarını çözmek için kişiyi iyi tanımak gerekir."},
   ],
   mor:[
-    {"soru": "Ece'nin birden fazla yetersizliği var ve bu yüzden ilkokul programına devam edemiyor. Okula gidebilecek durumda, ancak yaşadığı yerde özel eğitim okulu yok. Ece eğitimini nerede alır?", "secenekler": ["Evinde, görevlendirilen bir öğretmenle", "Hastanede açılan bir sınıfta", "Akranlarıyla birlikte genel sınıfta", "Başka bir okuldaki özel sınıfta", "Başka bir ildeki özel eğitim okulunda"], "dogru": "D"},
-    {"soru": "AAC ile ilgili bilgilerden hangileri doğrudur?\nI. \"Alternatif\" konuşmayı tamamlayan, \"destekleyici\" onun yerine geçen yöntemdir.\nII. Düşük teknoloji sistemleri pil gerektirmez.\nIII. Araçsız sistemler her zaman erişilebilirdir.\nIV. Çoğu çocuk için doğru olan, tek bir sisteme bağlı kalmaktır.", "secenekler": ["I ve II", "II ve III", "III ve IV", "I, II ve III", "II, III ve IV"], "dogru": "B"},
-    {"soru": "Aşağıdakilerden hangisi PIMD'li çocuklarda en sık bildirilen sağlık sorunları arasında sayılmamıştır?", "secenekler": ["Skolyoz", "Gastroözofageal reflü", "Beslenme güçlükleri", "Görme yetersizliği", "İşitme yetersizliği"], "dogru": "E"},
-    {"soru": "Bir öğretmen ilk denemede sözcük kartını ve ipucunu aynı anda veriyor, sonraki denemelerde ipucunu birkaç saniye geciktiriyor. Bu gecikmenin amacı nedir?", "secenekler": ["Öğrencinin dikkatini karttaki görsele çekmek", "Sözel ipucundan fiziksel yönlendirmeye geçmek", "Öğrenciye ipucundan önce yanıt fırsatı vermek", "Öğrencinin yanlış yanıtını hemen düzeltmek", "Verilen ipucunun türünü aşamalı olarak değiştirmek"], "dogru": "C"},
-    {"soru": "Görme yetersizliğine ek yetersizlikleri olan çocukların 29 annesiyle yapılan araştırmada devletten en çok ne beklenmiştir?", "secenekler": ["Çoklu yetersizliğe özgü okullar", "Tanı sonrasında uzman desteği", "Yakın çevrede sosyal destek", "Günlük bakımda destek", "Maddi ve manevi destek"], "dogru": "A"},
+    {"soru": "Ece'nin birden fazla yetersizliği var ve bu yüzden ilkokul programına devam edemiyor. Okula gidebilecek durumda, ancak yaşadığı yerde özel eğitim okulu yok. Ece eğitimini nerede alır?", "secenekler": ["Evinde, görevlendirilen bir öğretmenle", "Hastanede açılan bir sınıfta", "Akranlarıyla birlikte genel sınıfta", "Başka bir okuldaki özel sınıfta", "Başka bir ildeki özel eğitim okulunda"], "dogru": "D", "aciklama": "Ece okula gidebildiği için evde eğitim almaz. Yakınında özel eğitim okulu olmadığından başka bir okuldaki özel sınıfa gider."},
+    {"soru": "AAC ile ilgili bilgilerden hangileri doğrudur?\nI. \"Alternatif\" konuşmayı tamamlayan, \"destekleyici\" onun yerine geçen yöntemdir.\nII. Düşük teknoloji sistemleri pil gerektirmez.\nIII. Araçsız sistemler her zaman erişilebilirdir.\nIV. Çoğu çocuk için doğru olan, tek bir sisteme bağlı kalmaktır.", "secenekler": ["I ve II", "II ve III", "III ve IV", "I, II ve III", "II, III ve IV"], "dogru": "B", "aciklama": "I. maddede tanımlar yer değiştirmiştir: destekleyici olan konuşmayı tamamlar, alternatif olan onun yerine geçer. IV. madde de yanlıştır, çocuklar birden fazla sistemi birlikte kullanabilir."},
+    {"soru": "Aşağıdakilerden hangisi PIMD'li çocuklarda en sık bildirilen sağlık sorunları arasında sayılmamıştır?", "secenekler": ["Skolyoz", "Gastroözofageal reflü", "Beslenme güçlükleri", "Görme yetersizliği", "İşitme yetersizliği"], "dogru": "E", "aciklama": "En sık bildirilen sorunlar arasında diğer dördü sayılır. Bu, PIMD'li çocuklarda işitme yetersizliği görülmediği anlamına gelmez."},
+    {"soru": "Bir öğretmen ilk denemede sözcük kartını ve ipucunu aynı anda veriyor, sonraki denemelerde ipucunu birkaç saniye geciktiriyor. Bu gecikmenin amacı nedir?", "secenekler": ["Öğrencinin dikkatini karttaki görsele çekmek", "Sözel ipucundan fiziksel yönlendirmeye geçmek", "Öğrenciye ipucundan önce yanıt fırsatı vermek", "Öğrencinin yanlış yanıtını hemen düzeltmek", "Verilen ipucunun türünü aşamalı olarak değiştirmek"], "dogru": "C", "aciklama": "İpucu gecikince öğrenci, yardım gelmeden kendi yanıtını verme fırsatı bulur."},
+    {"soru": "Görme yetersizliğine ek yetersizlikleri olan çocukların 29 annesiyle yapılan araştırmada devletten en çok ne beklenmiştir?", "secenekler": ["Çoklu yetersizliğe özgü okullar", "Tanı sonrasında uzman desteği", "Yakın çevrede sosyal destek", "Günlük bakımda destek", "Maddi ve manevi destek"], "dogru": "A", "aciklama": "Annelerin devletten en çok beklediği, çoklu yetersizliğe özgü okullardır. Diğer beklentiler daha az dile getirilmiştir."},
   ],
 };
 const ZORLUK={
@@ -719,6 +743,7 @@ const Ses={
       tak:()=>{this.ton(h,81,t,.07,.16,'triangle',.002);this.hisirti(h,t,.03,.3,2100,'bandpass')},
       dogru:()=>[72,76,79,84].forEach((m,i)=>{this.kalimba(h,m,t+i*.09,.3);this.marimba(h,m,t+i*.09,.15)}),
       yanlis:()=>{this.ton(h,55,t,.35,.25,'triangle');this.ton(h,50,t+.2,.6,.25,'triangle')},
+      seri:()=>[76,79,84,88,91].forEach((m,i)=>this.kalimba(h,m,t+i*.07,.26)),
       dokun:()=>this.marimba(h,72,t,.14)})[ad]()},
   sessiz(d){this.kapali=d;depo.koy('cy-sessiz',d?1:null);if(this.ctx)this.ana.gain.setTargetAtTime(d?0:.8,this.ctx.currentTime,.03);const b=$('#ses'),y=d?'Sesi aç':'Sesi kapat';b.ariaLabel=b.title=y;b.innerHTML=ik(d?'sessiz':'ses')},
 };
@@ -728,15 +753,15 @@ $('#ses').onclick=()=>{Ses.ac();Ses.sessiz(!Ses.kapali)};
 let aktifSekme='oyun';
 function sekme(ad,odak){
   aktifSekme=ad;['oyun','foto'].forEach(a=>{const s=a==ad,t=$('#t-'+a);$('#s-'+a).hidden=!s;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;if(s&&odak)t.focus()});
-  if(ad=='foto'){if($('#s-oyun').dataset.ekran=='giris')girisBitir();sayacDur();Ses.ctx&&Ses.ctx.suspend()}
+  if(ad=='foto'){if($('#s-oyun').dataset.ekran=='giris')girisBitir();okuSus(false);sayacDur();Ses.ctx&&Ses.ctx.suspend()}
   else{Ses.ctx&&Ses.ctx.resume();sayacSur()}
 }
 $('#t-oyun').onclick=()=>sekme('oyun');$('#t-foto').onclick=()=>sekme('foto');
 $('[role=tablist]').onkeydown=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.stopPropagation();sekme(aktifSekme=='oyun'?'foto':'oyun',true)}};
 $('#tam').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 
-function ekran(ad){$('#s-oyun').dataset.ekran=ad;['kapi','menu','lobi','oyun','sonuc'].forEach(e=>$('#e-'+e).hidden=e!=ad);$('#gec').hidden=ad!='giris';$('#soru').hidden=true;if(ad!='sonuc')konfetiDur()}
-function sor(baslik,metin,evet){return new Promise(r=>{const d=$('#onaykutu');d.querySelector('h2').textContent=baslik;d.querySelector('p').textContent=metin;const[h,e]=d.querySelectorAll('button');e.textContent=evet;h.onclick=()=>d.close('0');e.onclick=()=>d.close('1');d.returnValue='0';d.onclose=()=>r(d.returnValue=='1');d.showModal()})}
+function ekran(ad){$('#s-oyun').dataset.ekran=ad;['kapi','menu','lobi','oyun','yaris','sonuc'].forEach(e=>$('#e-'+e).hidden=e!=ad);$('#gec').hidden=ad!='giris';$('#soru').hidden=true;if(ad!='sonuc')konfetiDur()}
+function sor(baslik,metin,evet){return new Promise(r=>{const d=$('#onaykutu');d.querySelector('h2').textContent=baslik;d.querySelector('p').textContent=metin;const[h,e]=d.querySelectorAll('button');e.textContent=evet;h.onclick=()=>{d.close('0');r(false)};e.onclick=()=>{d.close('1');r(true)};d.returnValue='0';d.onclose=()=>r(d.returnValue=='1');d.showModal()})}
 
 /* ---------- Giriş animasyonu (14,4 sn, müzikle aynı ölçü) ---------- */
 let girisler=[],girisZaman=[];
@@ -765,7 +790,7 @@ function girisBitir(tam){
   $$('#kadro>div').forEach(k=>{k.classList.remove('yuru');k.querySelector('.yuk').style.visibility='hidden'});
   menu();
 }
-function menu(){ekran('menu');Ses.fon(.5);$('#devam').hidden=!depo.al('cy-oyun')}
+function menu(){if(location.hash=='#yaris'){history.replaceState(null,'',location.pathname+location.search);return yarisDene()}ekran('menu');Ses.fon(.5);$('#devam').hidden=!depo.al('cy-oyun')}
 $('#b-giris').onclick=girisBaslat;$('#gec').onclick=()=>girisBitir();
 
 /* ---------- Ayarlar ---------- */
@@ -815,8 +840,9 @@ let oyun=null;
 const kaydet=()=>depo.koy('cy-oyun',oyun);
 const kalan=()=>20-Object.keys(oyun.biten).length;
 $('#devam').onclick=()=>{oyun=depo.al('cy-oyun');if(oyun)kalan()?oyunCiz():bitir()};
+const ALEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 4-9 0 3 1 4 2 5 2-3 3-6 3-10z" fill="#e2571e"/><path d="M12 12c1 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z" fill="#ffd25e"/></svg>';
 function skorCiz(etkin=oyun.sira,secim=false){const s=$('#skor');s.classList.toggle('cok',oyun.takimlar.length>4);s.classList.toggle('secim',secim);
-  s.querySelector('ol').innerHTML=oyun.takimlar.map((t,i)=>{const aday=secim&&i!=oyun.sira,et=!secim&&i==etkin;return `<li class="${et?'sirada':aday?'aday':''}" ${et?'aria-current="true"':''} style="--s:40px">${simge(t)}<span class="ad" title="${esc(t.ad)}">${esc(t.ad)}</span><span class="pu">${puanYaz(t.puan)}</span>${aday?`<button data-g="${i}" aria-label="${esc(t.ad)} cevaplasın"></button>`:''}</li>`}).join('')}
+  s.querySelector('ol').innerHTML=oyun.takimlar.map((t,i)=>{const aday=secim&&i!=oyun.sira,et=!secim&&i==etkin;return `<li class="${et?'sirada':aday?'aday':''}" ${et?'aria-current="true"':''} style="--s:40px">${simge(t)}<span class="ad" title="${esc(t.ad)}">${esc(t.ad)}</span>${t.seri>1?`<span class="seri" title="Üst üste ${t.seri} doğru" aria-label="Üst üste ${t.seri} doğru">${ALEV}${t.seri}</span>`:''}<span class="pu">${puanYaz(t.puan)}</span>${aday?`<button data-g="${i}" aria-label="${esc(t.ad)} cevaplasın"></button>`:''}</li>`}).join('')}
 $('#skor').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)gonulluSec(+b.dataset.g)});
 function oyunCiz(kirilan){
   ekran('oyun');Ses.parca?.dongu?Ses.fonSes(.35):Ses.fon(.35);skorCiz();
@@ -834,7 +860,7 @@ function kir(id){ // çözülen taş parçalanıp dökülür
 $('#tahta').onclick=e=>{const k=e.target.closest('.kutu');if(k&&!k.disabled)soruAc(k.dataset.id)};
 $('#sirakim').onclick=async e=>{if(!e.target.closest('#gerial'))return;const o=oyun.onceki,z=ZORLUK[o.id.slice(0,-1)];
   if(!await sor('Son soru geri alınsın mı?',`${z.ad} ${+o.id.slice(-1)+1}. soru yeniden açılır, puanlar ve sıra o sorudan önceki haline döner.`,'Geri al'))return;
-  oyun.takimlar.forEach((t,i)=>t.puan=o.puan[i]);oyun.sira=o.sira;delete oyun.biten[o.id];oyun.onceki=null;kaydet();oyunCiz()};
+  oyun.takimlar.forEach((t,i)=>{t.puan=o.puan[i];t.seri=o.seri?.[i]||0});oyun.sira=o.sira;delete oyun.biten[o.id];oyun.onceki=null;kaydet();oyunCiz()};
 $('#b-bitir').onclick=async()=>{const k=kalan();if(await sor('Yarışma bitsin mi?',`${k} soru açılmadı. Şu anki puanlara göre kazanan açıklanır.`,'Yarışmayı bitir'))bitir()};
 
 /* ---------- Soru ---------- */
@@ -845,13 +871,13 @@ function soruAc(id){
   const el=$('#soru');
   el.style.setProperty('--zemin',Z.zemin);
   el.innerHTML=`<div class="sust ${Z.koyu?'koyu':''}" style="--s:64px"><div id="kim" style="display:contents">${simge(t)}</div><div class="kim"><span>${esc(t.ad)}</span><small>${Z.ad} soru, ${puanYaz(Z.puan)} puan</small></div>
-    <button class="dugme" id="dur">Süreyi durdur</button><div class="sayac" id="sayac" role="timer"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42"/><circle class="dolu" cx="48" cy="48" r="42"/></svg><b></b></div></div>
+    <button class="dugme" id="oku" hidden></button><button class="dugme" id="dur">Süreyi durdur</button><div class="sayac" id="sayac" role="timer"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42"/><circle class="dolu" cx="48" cy="48" r="42"/></svg><b></b></div></div>
     <div class="pano"><div class="kece"><div class="kagit"><div>${q.gorsel?`<img src="${esc(q.gorsel)}" alt="">`:''}<p class="${q.soru.includes('\n')?'cokluk':''}">${esc(q.soru)}</p></div></div>
     ${q.secenekler?`<div class="kartlar ${q.secenekler.some(s=>s.length>38)?'uzun':''}">${q.secenekler.map((s,i)=>`<button class="kart" data-h="${H[i]}"><span class="hf">${H[i]}${braille(H[i])}</span><span>${esc(s)}</span></button>`).join('')}</div>`:''}
     <div class="sonuccuk" id="sonuccuk" aria-live="polite"></div></div></div>`;
   el.querySelector('.pano').style.backgroundImage=PANO;el.hidden=false;$('.alan').inert=$('#b-bitir').inert=true;ustKoy();
   el.querySelectorAll('.kart').forEach(k=>k.onclick=()=>cevapla(k.dataset.h));
-  $('#dur').onclick=()=>durdur(!say.duruk);hakVer();sigdir();setTimeout(yerlestir,450);
+  $('#dur').onclick=()=>durdur(!say.duruk);$('#oku').onclick=()=>okuyan?okuSus():oku();hakVer();sigdir();setTimeout(yerlestir,450);
 }
 function sigdir(){ // soru yazısını panoya kaydırmasız sığan en büyük boya getirir
   const k=$('#soru .kece'),y=$('#soru .kagit');if(!k)return;for(let f=52;f>=18;f-=2){y.style.setProperty('--f',f+'px');if(k.scrollHeight<=k.clientHeight)break}}
@@ -861,7 +887,7 @@ const yerlestir=()=>{if(acik&&$('#s-oyun').clientHeight){ustKoy();sigdir()}}; //
 new ResizeObserver(yerlestir).observe($('#s-oyun'));
 $('#e-oyun').addEventListener('animationend',yerlestir);
 function hakVer(){ // süreyi baştan başlatır
-  $('#dur').hidden=false;say.duruk=false;acik.bekle=false;$$('.kart').forEach(k=>k.disabled=k.classList.contains('yanlis'));
+  $('#dur').hidden=false;say.duruk=say.oku=false;$('#oku').innerHTML=ik('ses')+'Soruyu oku';$('#oku').hidden=acik.okundu||!okunur(acik.id);acik.bekle=false;$$('.kart').forEach(k=>k.disabled=k.classList.contains('yanlis'));
   $('#sonuccuk').innerHTML=acik.q.secenekler?'':`<button class="dugme" data-d="0">${ik('x')}Yanlış</button><button class="dugme" data-d="1">${ik('tik')}Doğru</button>`;
   $$('#sonuccuk [data-d]').forEach(b=>b.onclick=()=>degerlendir(b.dataset.d=='1','Yanlış cevap'));
   say.kalan=oyun.sure*1000;say.ac=true;say.tik=null;sayacCiz();sayacSur();
@@ -869,8 +895,8 @@ function hakVer(){ // süreyi baştan başlatır
 const PANO=ahsapUrl(1200,640,false);
 function sayacCiz(){const s=Math.ceil(say.kalan/1000),e=$('#sayac');if(!e)return;e.querySelector('b').textContent=s;e.querySelector('.dolu').style.strokeDashoffset=264*(1-say.kalan/(oyun.sure*1000));e.classList.toggle('az',s<=5);const v=Math.ceil(say.kalan/(s<=5?500:1000))/(s<=5?2:1);if(say.ac&&v>0&&say.tik!==v){say.tik=v;say.yon=!say.yon;Ses.cal(say.yon?'tik':'tak')}}
 function durdur(d){ // durunca soru gizlenir, kimse ek düşünme süresi kazanmaz
-  if(d&&!say.ac)return;say.duruk=d;$('#dur').textContent=d?'Devam et':'Süreyi durdur';$('#soru .kece').classList.toggle('duruk',d);d?sayacDur():sayacSur()}
-function sayacSur(){cancelAnimationFrame(say.raf);clearInterval(say.yedek);if(!say.ac||say.duruk||aktifSekme!='oyun')return;say.son=performance.now();
+  if(d&&!say.ac)return;if(d)okuSus(false);say.duruk=d;$('#dur').textContent=d?'Devam et':'Süreyi durdur';$('#soru .kece').classList.toggle('duruk',d);d?sayacDur():sayacSur()}
+function sayacSur(){cancelAnimationFrame(say.raf);clearInterval(say.yedek);if(!say.ac||say.duruk||say.oku||aktifSekme!='oyun')return;say.son=performance.now();
   const ad=()=>{const n=performance.now();say.kalan=Math.max(0,say.kalan-(n-say.son));say.son=n;sayacCiz();if(say.kalan<=0)sureDoldu()};
   const f=()=>{ad();if(say.ac)say.raf=requestAnimationFrame(f)};say.raf=requestAnimationFrame(f);say.yedek=setInterval(()=>say.ac&&ad(),500)} // pencere arkadayken de saysın
 function sayacDur(){cancelAnimationFrame(say.raf);clearInterval(say.yedek)}
@@ -881,7 +907,7 @@ function cevapla(h){
   degerlendir(d,'Yanlış cevap');
 }
 function degerlendir(d,neden){
-  if(acik.bitti||acik.bekle)return;$('#dur').hidden=true;say.ac=false;sayacDur();$$('.kart').forEach(k=>k.disabled=true);
+  if(acik.bitti||acik.bekle)return;okuSus(false);$('#dur').hidden=$('#oku').hidden=true;say.ac=false;sayacDur();$$('.kart').forEach(k=>k.disabled=true);
   const acikSik=$$('.kart:not(.yanlis)').length;
   if(d||acik.gonullu||(acik.q.secenekler&&acikSik<2))return kapat(d,neden);
   acik.bekle=true;Ses.cal('yanlis');skorCiz(null,true); // hak gönüllü takıma geçer
@@ -895,13 +921,19 @@ function gonulluSec(i){
 function kapat(d,neden){
   if(acik.bitti)return;acik.bitti=true;acik.bekle=false;const p=ZORLUK[acik.z].puan,q=acik.q,i=acik.takim;
   const dg=q.secenekler&&$(`.kart[data-h=${q.dogru}]`);if(dg){dg.classList.add('dogru');dg.insertAdjacentHTML('beforeend',ik('tik'))}
-  oyun.onceki={id:acik.id,sira:oyun.sira,puan:oyun.takimlar.map(t=>t.puan)};
-  if(d)oyun.takimlar[i].puan+=p;skorCiz(i);
+  oyun.onceki={id:acik.id,sira:oyun.sira,puan:oyun.takimlar.map(t=>t.puan),seri:oyun.takimlar.map(t=>t.seri||0)};
+  const T=oyun.takimlar[i];if(d){T.puan+=p;T.seri=(T.seri||0)+1}if(!d||i!=oyun.sira)oyun.takimlar[oyun.sira].seri=0;if(!d)T.seri=0;skorCiz(i);
+  if(d&&T.seri>1)seriKutla(T);
   oyun.biten[acik.id]={t:i,d};oyun.sira=(oyun.sira+1)%oyun.takimlar.length;kaydet(); // gönüllü olmak sırayı değiştirmez
   Ses.cal(d?'dogru':'yanlis');
   const c=q.secenekler?`doğru cevap ${q.dogru}`:`cevap: ${esc(q.cevap)}`;
   $('#sonuccuk').innerHTML=`<p>${d?`Doğru, ${puanYaz(p)} puan ${esc(oyun.takimlar[i].ad)} takımına yazıldı`:`${neden}, ${c}`}${q.aciklama?`<small>${esc(q.aciklama)}</small>`:''}</p><button class="dugme" id="ilerle">${kalan()?'Sıradaki takıma geç':'Sonuçları göster'}</button>`;
-  $('#ilerle').onclick=ilerle;$('#ilerle').focus({preventScroll:true});
+  sigdir();$('#ilerle').onclick=ilerle;$('#ilerle').focus({preventScroll:true});
+}
+function seriKutla(t){ // üst üste doğru yapan takım
+  $('#sayac').insertAdjacentHTML('beforebegin',`<div class="serikut" role="status">${ALEV}<span>Üst üste ${t.seri} doğru</span></div>`);setTimeout(()=>Ses.cal('seri'),450);
+  if(sakin)return;const k=$('.serikut');for(let i=0;i<14;i++){const p=document.createElement('i'),a=i/14*6.283;p.style.background=['#f0b92e','#e2571e','#fbfbf7'][i%3];k.append(p);
+    p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*(110+t.seri*12)}px,${Math.sin(a)*64}px) scale(.3)`,opacity:0}],{duration:900,delay:200,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'}).onfinish=()=>p.remove()}
 }
 function ilerle(){const id=acik.id;acik=null;$('.alan').inert=$('#b-bitir').inert=false;kalan()?oyunCiz(id):bitir()}
 addEventListener('keydown',e=>{
@@ -910,10 +942,64 @@ addEventListener('keydown',e=>{
   const i='12345'.indexOf(e.key),h=i>=0?'ABCDE'[i]:e.key.toUpperCase();if(/^[A-F]$/.test(h)&&$(`.kart[data-h=${h}]`))cevapla(h);
 });
 
+/* ---------- Sesli okuma ----------
+   ses/ klasöründe hazır kayıt varsa o çalar, yoksa tarayıcının Türkçe sesi okur.
+   Kayıtları araclar/ses_uret.py üretir ve aşağıdaki listeyi doldurur. */
+const SES_KAYIT=[];
+let okuyan=null;
+const trSes=()=>{const v=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^tr/i.test(v.lang));return v.find(v=>/natural/i.test(v.name))||v[0]};
+trSes(); // ses listesi ilk çağrıda yüklenmeye başlar
+const okunur=id=>SES_KAYIT.includes(id)||!!trSes();
+function okunus(q){const R={I:'bir',II:'iki',III:'üç',IV:'dört'},c=q.soru.includes('\n'),f=m=>c?m.replace(/\b(IV|III|II|I)\b/g,x=>R[x]):m;
+  return[...f(q.soru).split('\n'),...(q.secenekler||[]).map((x,i)=>`${'ABCDEF'[i]} şıkkı: ${f(x)}.`)]}
+function okuSus(surdur=true){const o=okuyan;if(!o)return;okuyan=null;clearTimeout(o.z);o.dur();say.oku=false;const b=$('#oku');if(b)b.hidden=true;if(surdur)sayacSur()}
+function oku(){ // okuma boyunca süre durur, her soruda bir kez kullanılır
+  if(!acik||!say.ac||say.duruk||okuyan)return;const id=acik.id,o=okuyan={dur(){}},bit=()=>{if(okuyan==o)okuSus()};
+  acik.okundu=say.oku=true;sayacDur();if(Ses.kapali)Ses.sessiz(false);$('#oku').textContent='Okumayı bitir';
+  const tarayici=()=>{if(okuyan!=o||o.t)return;o.t=true;const v=trSes();if(!v)return bit();speechSynthesis.cancel();
+    o.l=okunus(acik.q).map(m=>{const u=new SpeechSynthesisUtterance(m);u.voice=v;u.lang=v.lang;u.rate=.95;u.onerror=bit;return u});o.l.at(-1).onend=bit;
+    o.dur=()=>{o.l.forEach(u=>u.onend=u.onerror=null);speechSynthesis.cancel()};o.l.forEach(u=>speechSynthesis.speak(u))};
+  if(SES_KAYIT.includes(id)){const a=new Audio(`ses/${id}.mp3`);o.dur=()=>{a.onended=a.onerror=null;a.pause()};a.onended=bit;a.onerror=tarayici;a.play().catch(tarayici)}else tarayici();
+  o.z=setTimeout(bit,90000); // ses hiç bitmezse oyun kilitlenmesin
+}
+
+/* ---------- Beraberlik: Braille yarışı ---------- */
+const BHARF={D:'145',F:'124',G:'1245',H:'125',J:'245',L:'123',M:'134',N:'1345',O:'135',P:'1234',R:'1235',S:'234',T:'2345',U:'136',V:'1236',Y:'13456',Z:'1356'};
+let yaris=null;
+function yarisAc(takimlar,son,deneme){ // son(kazanan), berabere kalınırsa son(null)
+  yaris={t:takimlar.map(t=>({t,skor:0,n:new Set})),son,harfler:karistir(Object.keys(BHARF)),tur:0,acik:false};
+  Ses.parca?.dongu?Ses.fonSes(.3):Ses.fon(.3);
+  $('#e-yaris').innerHTML=`<div class="yust"><h2>${deneme?'Braille yarışı':'Berabere'}</h2><p>Her takımdan bir kişi tahtaya gelsin. Harfin kabartma noktaları kısa süre görünüp kaybolacak. Aynı noktalara dokunan ilk kişi harfi alır, üç harf alan kazanır.</p></div>
+    <div class="serit ${takimlar.length>4?"dar":""}" style="--n:${takimlar.length}">${yaris.t.map(({t},i)=>`<div class="kulvar" data-k="${i}" style="--b:${t.renk}"><div class="kbas">${simge(t)}<span>${esc(t.ad)}</span></div><div class="kskor" aria-hidden="true"><i></i><i></i><i></i></div><div class="hucre" role="group" aria-label="${esc(t.ad)}">${[1,4,2,5,3,6].map(n=>`<button data-n="${n}" aria-label="${n}. nokta" aria-pressed="false" disabled></button>`).join('')}</div></div>`).join('')}</div>
+    <div class="alt"><button class="dugme" id="y-pas">${deneme?'Ayarlara dön':'Berabere bitir'}</button><button class="dugme ana" id="y-basla">Yarışı başlat</button></div>`;
+  ekran('yaris');$('#y-pas').onclick=()=>{const f=yaris.son;yaris=null;f(null)};$('#y-basla').onclick=yarisTur;
+}
+function yarisTur(){const y=yaris,h=y.harfler[y.tur++%y.harfler.length];y.harf=h;y.acik=false;
+  y.t.forEach(k=>k.n.clear());$$('.kulvar').forEach(k=>k.classList.remove('aldi'));
+  $$('.hucre button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',false)});
+  $('.yust').innerHTML=`<div class="ornek"><b>${h}</b><div class="ohucre"></div><p role="status"></p></div>`;
+  const b=$('#y-basla');b.textContent='Yeniden göster';b.onclick=()=>goster(y);goster(y)}
+const ornek=h=>$('.ohucre').innerHTML=[1,4,2,5,3,6].map(n=>`<i class="${h&&BHARF[h].includes(n)?'dolu':''}"></i>`).join(''); // harfsiz çağrı bütün noktaları boş çizer
+function goster(y){if(yaris!=y)return;clearTimeout(y.z);y.acik=false;ornek(y.harf);$('#y-basla').disabled=true;$$('.hucre button').forEach(b=>b.disabled=true);$('.ornek p').textContent='Noktaları aklınızda tutun';Ses.cal('sec');
+  y.z=setTimeout(()=>{if(yaris!=y)return;y.acik=true;ornek();$('#y-basla').disabled=false;$$('.hucre button').forEach(b=>b.disabled=false);$('.ornek p').textContent='Şimdi dokunun';Ses.cal('tik')},2500)}
+function nokta(b){const y=yaris;if(!y||!y.acik)return;const i=+b.closest('.kulvar').dataset.k,k=y.t[i],n=b.dataset.n;
+  k.n.has(n)?k.n.delete(n):k.n.add(n);b.setAttribute('aria-pressed',k.n.has(n));Ses.cal('dokun');
+  if([...k.n].sort().join('')!=BHARF[y.harf])return;
+  y.acik=false;k.skor++;const kv=$(`.kulvar[data-k="${i}"]`);kv.classList.add('aldi');kv.querySelectorAll('.kskor i').forEach((e,j)=>e.classList.toggle('dolu',j<k.skor));
+  $$('.hucre button').forEach(b=>b.disabled=true);$('#y-basla').disabled=true;ornek(y.harf);Ses.cal('dogru');
+  $('.ornek p').textContent=k.skor>2?`Yarışı ${k.t.ad} kazandı`:`${y.harf} harfini ${k.t.ad} aldı`;
+  y.z=setTimeout(()=>{if(yaris!=y)return;if(k.skor<3)return yarisTur();yaris=null;y.son(k.t)},k.skor>2?2200:2000)}
+$('#e-yaris').addEventListener('pointerdown',e=>{const b=e.target.closest('.hucre button');if(b){e.preventDefault();nokta(b)}}); // aynı anda birden çok parmak
+$('#e-yaris').addEventListener('click',e=>{const b=e.target.closest('.hucre button');if(b&&e.detail===0&&e.pointerType!='touch')nokta(b)}); // klavye
+function yarisDene(){const s=karistir(SIMGE_AD),a=karistir(ISIMLER);yarisAc([0,1].map(i=>({ad:a[i],simge:s[i],renk:TAKIM_RENK[i],puan:0})),()=>menu(),true)}
+
 /* ---------- Sonuç ---------- */
 function bitir(){
+  const ust=Math.max(...oyun.takimlar.map(t=>t.puan)),es=oyun.takimlar.filter(t=>t.puan==ust);
+  if(ust>0&&es.length>1&&!oyun.karar){say.ac=false;sayacDur();acik=null;$('.alan').inert=$('#b-bitir').inert=false;
+    return yarisAc(es,k=>{oyun.karar=true;if(k)k.final=true;bitir()})}
   say.ac=false;sayacDur();acik=null;$('.alan').inert=$('#b-bitir').inert=false;
-  const l=[...oyun.takimlar].sort((a,b)=>b.puan-a.puan);l.forEach(t=>t.yer=1+l.filter(x=>x.puan>t.puan).length);
+  const l=[...oyun.takimlar].sort((a,b)=>b.puan-a.puan||!!b.final-!!a.final);l.forEach(t=>t.yer=1+l.filter(x=>x.puan>t.puan||(x.puan==t.puan&&x.final&&!t.final)).length);
   const bir=l.filter(t=>t.yer==1),puanli=l[0].puan>0;depo.koy('cy-oyun',null);
   const b=!puanli?'Puan alan takım olmadı':bir.length>1?`Berabere: ${bir.map(t=>t.ad).join(', ')}`:`Kazanan ${bir[0].ad}`;
   const uc=l.slice(0,3),dz=uc.length==3?[uc[1],uc[0],uc[2]]:uc,yr={1:['sari','42%'],2:['yesil','30%'],3:['mor','22%']};
