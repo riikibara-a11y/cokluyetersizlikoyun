@@ -293,6 +293,23 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
 #s-foto.acik{overflow:hidden;padding:0}
 #s-foto.acik>:not(#buyuk){display:none}
 
+/* Sunum */
+#s-sunum{background:#0c1c21;color:#fff;display:flex;flex-direction:column;gap:12px;padding:16px}
+.su-alan{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+#su-sahne{position:relative;width:min(100cqw,177.778cqh);aspect-ratio:16/9;overflow:hidden;border-radius:12px;perspective:1800px;cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;background:#14323b}
+.su-kat{position:absolute;inset:0;backface-visibility:hidden}
+.su-kat img{width:100%;height:100%;display:block}
+.su-bag{position:absolute;left:36.4%;top:26.9%;width:27.2%;height:46.2%;border-radius:50%}
+.su-bag:hover{background:rgba(255,255,255,.16)}
+.su-bag:focus-visible{outline-color:#14323b}
+#su-hata{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center}
+.su-alt{display:flex;align-items:center;justify-content:center;gap:8px}
+.su-alt button,.su-alt a{min-width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;background:#1b414b;transition:background-color .15s}
+.su-alt button:hover:not(:disabled),.su-alt a:hover{background:#2b4d57}
+.su-alt button:disabled{opacity:.4}
+#s-sunum .su-alt :focus-visible,#su-sahne:focus-visible{outline-color:#fff}
+#su-no{min-width:80px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+
 @media(min-width:1600px) and (min-height:860px){.panel,.takimlar,.skor,.yan p,.sutun h3,.sust,.sonuccuk,.diger{zoom:1.3}}
 @media(max-height:820px){
   #soru{gap:8px;padding-block:8px}.pano{padding:12px}.kece{padding:24px 20px 12px;gap:12px}.kagit{min-height:88px;padding:20px 24px 12px}
@@ -316,6 +333,7 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
   .basamak{width:32%}
   .sonuccuk:has(small){flex-wrap:wrap}.sonuccuk:has(small) p{flex-basis:100%}
 }
+@media(max-width:520px){.bar{padding:0 8px}.bar [role=tab]{padding:0 10px}.bar [role=tab] .ik{display:none}#s-sunum{padding:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -324,6 +342,7 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
   <div role="tablist" aria-label="Sekmeler" style="display:flex;gap:4px">
     <button role="tab" id="t-oyun" aria-controls="s-oyun" aria-selected="true"><svg class="ik"><use href="#i-oyun"/></svg>Oyun</button>
     <button role="tab" id="t-foto" aria-controls="s-foto" aria-selected="false" tabindex="-1"><svg class="ik"><use href="#i-foto"/></svg>Fotoğraflar</button>
+    <button role="tab" id="t-sunum" aria-controls="s-sunum" aria-selected="false" tabindex="-1"><svg class="ik"><use href="#i-sunum"/></svg>Sunum</button>
   </div>
   <span class="bos"></span>
   <button class="arac" id="ses" aria-label="Sesi kapat" title="Sesi kapat"><svg class="ik"><use href="#i-ses"/></svg></button>
@@ -408,12 +427,25 @@ dialog .alt{justify-content:flex-end;margin-top:24px}
   </div>
 </main>
 
+<main class="sekme" id="s-sunum" role="tabpanel" aria-labelledby="t-sunum" hidden>
+  <div class="su-alan"><div id="su-sahne" tabindex="0" role="group" aria-label="Slaytlar"></div></div>
+  <div class="su-alt">
+    <button id="su-geri" aria-label="Önceki slayt" title="Önceki slayt"><svg class="ik"><use href="#i-sol"/></svg></button>
+    <span id="su-no" aria-live="polite"></span>
+    <button id="su-ileri" aria-label="Sonraki slayt" title="Sonraki slayt"><svg class="ik"><use href="#i-sag"/></svg></button>
+    <button id="su-tam" aria-label="Sunumu tam ekran yap" title="Sunumu tam ekran yap"><svg class="ik"><use href="#i-tam"/></svg></button>
+    <a href="sunum/coklu-yetersizlik-sunum.pdf" download aria-label="Sunumu PDF olarak indir" title="Sunumu PDF olarak indir"><svg class="ik"><use href="#i-indir"/></svg></a>
+  </div>
+</main>
+
 <dialog id="simgekutu" aria-labelledby="sk-b"><h2 id="sk-b"></h2><p>Soluk görünenleri başka takımlar kullanıyor</p><h3>Renk</h3><div class="renkler"></div><h3>Simge</h3><div class="simgeler"></div><div class="alt"><button class="dugme ana">Tamam</button></div></dialog>
 <dialog id="onaykutu"><h2></h2><p></p><div class="alt"><button class="dugme" value="0">Vazgeç</button><button class="dugme ana" value="1"></button></div></dialog>
 
 <svg hidden>
   <symbol id="i-oyun" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
   <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-sunum" viewBox="0 0 24 24"><path d="M2 3h20M4 3v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3M7 21l5-5 5 5"/></symbol>
+  <symbol id="i-indir" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
   <symbol id="i-ses" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
   <symbol id="i-sessiz" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></symbol>
   <symbol id="i-tam" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
@@ -752,14 +784,15 @@ const Ses={
 $('#ses').onclick=()=>{Ses.ac();Ses.sessiz(!Ses.kapali)};
 
 /* ---------- Sekmeler ---------- */
-let aktifSekme='oyun';
+const SEKMELER=['oyun','foto','sunum'];let aktifSekme='oyun';
 function sekme(ad,odak){
-  aktifSekme=ad;['oyun','foto'].forEach(a=>{const s=a==ad,t=$('#t-'+a);$('#s-'+a).hidden=!s;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;if(s&&odak)t.focus()});
-  if(ad=='foto'){if($('#s-oyun').dataset.ekran=='giris')girisBitir();okuSus(false);sayacDur();Ses.ctx&&Ses.ctx.suspend()}
+  const onceki=aktifSekme;aktifSekme=ad;SEKMELER.forEach(a=>{const s=a==ad,t=$('#t-'+a);$('#s-'+a).hidden=!s;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;if(s&&odak)t.focus()});
+  if(ad=='sunum')slaytAc();
+  if(ad!='oyun'){if(onceki!='oyun')return;if($('#s-oyun').dataset.ekran=='giris')girisBitir();okuSus(false);sayacDur();Ses.ctx&&Ses.ctx.suspend()}
   else{Ses.ctx&&Ses.ctx.resume();sayacSur()}
 }
-$('#t-oyun').onclick=()=>sekme('oyun');$('#t-foto').onclick=()=>sekme('foto');
-$('[role=tablist]').onkeydown=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.stopPropagation();sekme(aktifSekme=='oyun'?'foto':'oyun',true)}};
+$('#t-oyun').onclick=()=>sekme('oyun');$('#t-foto').onclick=()=>sekme('foto');$('#t-sunum').onclick=()=>{sekme('sunum');$('#su-sahne').focus({preventScroll:true})};
+$('[role=tablist]').onkeydown=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.stopPropagation();sekme(SEKMELER[(SEKMELER.indexOf(aktifSekme)+(e.key=='ArrowRight'?1:SEKMELER.length-1))%SEKMELER.length],true)}};
 $('#tam').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 
 function ekran(ad){$('#s-oyun').dataset.ekran=ad;['kapi','menu','lobi','oyun','yaris','sonuc'].forEach(e=>$('#e-'+e).hidden=e!=ad);$('#gec').hidden=ad!='giris';$('#soru').hidden=true;if(ad!='sonuc')konfetiDur()}
@@ -939,6 +972,7 @@ function seriKutla(t){ // üst üste doğru yapan takım
 }
 function ilerle(){const id=acik.id;acik=null;$('.alan').inert=$('#b-bitir').inert=false;kalan()?oyunCiz(id):bitir()}
 addEventListener('keydown',e=>{
+  if(aktifSekme=='sunum')return slaytTus(e);
   if(aktifSekme=='foto'){if(!$('#buyuk').hidden){if(e.key=='Escape')fotoKapat();if(e.key=='ArrowRight')fotoGit(1);if(e.key=='ArrowLeft')fotoGit(-1)}return}
   if(!acik||acik.bitti||!acik.q.secenekler||e.ctrlKey||e.metaKey||e.altKey)return;
   const i='12345'.indexOf(e.key),h=i>=0?'ABCDE'[i]:e.key.toUpperCase();if(/^[A-F]$/.test(h)&&$(`.kart[data-h=${h}]`))cevapla(h);
@@ -1038,6 +1072,56 @@ const fotoGit=y=>fotoAc((simdi+y+fotolar.length)%fotolar.length);
 function fotoKapat(){$('#buyuk').hidden=true;$('#s-foto').classList.remove('acik');$(`[data-ac="${simdi}"]`)?.focus()}
 $('#b-kapat').onclick=fotoKapat;$('#b-geri').onclick=()=>fotoGit(-1);$('#b-ileri').onclick=()=>fotoGit(1);$('#b-mod').onclick=()=>modKoy(!$('#buyuk').classList.contains('doldur'));
 if(Ses.kapali)Ses.sessiz(true);
+
+/* ---------- Sunum ----------
+   Slaytlar sunum/01.webp, 02.webp ... dosyalarından gelir. Geçiş efekti her 8 slaytta bir değişir. */
+const SLAYT_METIN=["ÇOKLU YETERSİZLİK Hazırlayanlar Berat MERCAN 23310571019 Fahrettin SERİN 23310571022 Semih BAYOĞLU 23310571003 Zelluh ÖLGÜN 23310571023", "Çoklu Yetersizlik Nedir? Çoklu yetersizlik, eş zamanlı yetersizlikler (zihinsel yetersizlik ve körlük ya da zihinsel yetersizlik ve ortopedik yetersizlik gibi) anlamına gelir. Bu yetersizliklerin bileşimi o kadar ağır eğitim ihtiyaçları doğurur ki bu ihtiyaçlar yalnızca yetersizliklerden birine yönelik özel eğitim programlarında karşılanamaz. Çoklu yetersizlik, işitme-görme yetersizliğini kapsamaz.", "Başka bir ifadeyle çoklu yetersizlik; fiziksel, zihinsel veya duygusal problemlerinin yoğunluğundan dolayı, topluma faydalı olmak ve anlamlı bir katılım sağlamak ve kendi gereksinimlerini karşılamak için var olan potansiyellerinin tamamını kullanabilmeleri amacıyla yeterince özelleştirilmiş/bireyselleştirilmiş eğitime, sosyal, psikolojik ve tıp hizmetlerine ihtiyaç duyma durumu olarak tanımlanabilir.", "1739 sayılı Millî Eğitim Temel Kanunu gereğince eğitim görmek her bireyin hakkıdır. Kanunun 4. maddesi engellilik nedeniyle ayrım yapılmasını yasaklar, 8. maddesi ise özel gereksinimli bireyler için özel tedbirler alınmasını zorunlu kılar. Bu nedenle özel eğitim bir ayrıcalık değil, devletin yasal yükümlülüğüdür. Türk Mevzuatında Durum", "Özel Eğitim Hizmetleri Yönetmeliği'nin 13. maddesine göre, birden fazla yetersizliği nedeniyle ilköğretim veya ortaöğretim programlarına devam edemeyecek durumdaki zorunlu öğrenim çağındaki öğrenciler için özel sınıflar açılır. Bu sınıflar öncelikle özel eğitim okullarında, bu okulların bulunmadığı yerlerde diğer okulların bünyesinde kurulur. Sınıflarda en fazla 4 öğrenci bulunur, birleştirilmiş sınıf sistemi uygulanır ve başarı BEP'e göre değerlendirilir. Okula gidemeyecek düzeyde olan bireyler için hem evde hem hastanede eğitim hizmeti verilmektedir.", "Çoklu yetersizlik kavramı \"zihin yetersizliği ve işitme yetersizliği\", \"zihin yetersizliği ve görme yetersizliği\", \"zihin yetersizliği ve bedensel yetersizlik\", \"zihin yetersizliği ve otizm spektrum bozukluğu\", \"işitme yetersizliği ve otizm spektrum bozukluğu\", \"görme yetersizliği ve bedensel yetersizlik\" gibi pek çok yetersizlik kombinasyonunu kapsamaktadır. Zihin Yetersizliği + Bedensel Yetersizlik Zihin Yetersizliği + OSB Zihin Yetersizliği + Görme Yetersizliği Zihin Yetersizliği + İşitme Yetersizliği Görme Yetersizliği + İşitme Yetersizliği (!) Kombinasyonlar Kombinasyonların farklı tür ve dereceleri olabilir. Duruma bağlı ikiden fazla yetersizlik bir bireyde görülebilir.", "Fotoğraflar: bir yetişkinin desteğiyle yürüme çalışması yapan çocuk ve tekerlekli sandalyedeki çocukla kitap okuyan bir yetişkin", "Etiketler çocuğun sahip olduğu durumu açıklamaz. Etiketler çocuğun güçlü yönlerini açıklamaz. Etiketler uzmanlara yol izlemede ışık tutar. Bireyi toplumdan soyutlar; akran reddi, toplum reddine yol açabilir. Etiketler bireyin başarısızlığına yol açabilir. Etiketleme", "Çoklu yetersizliği olan bireylerin tanılanmasında kullanılan evrensel tanı kriteri olmadığı için bu bireyler bedensel yetersizlik ya da başat yetersizlikleriyle tanılanmaktadır. Bu yüzden ülke ve dünya nüfusu içindeki oranları ve sayılarına ilişkin kestirimde bulunmak oldukça güçtür. Çoklu yetersizliği olan bireylerin sayısının yaklaşık olarak okul çağındaki çocukların sayısının %0,5 ile %1 arasında değişmektedir. Ülkemizde ise çoklu yetersizliği olan bireylerin genel nüfus içindeki sayısı ve oranı kesin olarak bilinememektedir. Yapılan bir araştırmaya göre ABD'de otizm spektrum bozukluğu olan 8 yaşındaki çocukların yaklaşık %40'ında zihinsel yetersizlik de görülmektedir. Ne Kadar Yaygın?", "Çoklu Yetersizliğin Nedenleri Doğum Öncesi 1.Genetik anormallikler, 2.Virüse bağlı enfeksiyonlar (rubella vb.), 3.Uyuşturucu madde ve içecekler (özellikle hamileliğin erken dönemlerinde alınan uyuşturucu maddeler ve alkollü içecekler), 4.Beslenme düzensizlikleri, 5.Anneye yönelik fiziksel travmalar (şiddet ve kazalardan dolayı fiziksel yaralanmalar). Doğum Anı 1.Bebeğin beynine oksijenin gitmemesi (Çocuğun boynuna kordonun dolaşması ve çocuğun oksijen almasını engellemesi, göbek kordonunun kopması, doğumun gecikmesi…), 2.Doğum anında beynin zedelenmesi, 3. Frengi gibi enfeksiyonel rahatsızlıkların görülmesi.", "Doğum Sonrası 1.Enfeksiyonlar (menenjit, beyin iltihabı vb.), 2.Travmatik beyin zedelenmesi (düşmeler, kazalar, çocuğa yönelik şiddet, boğulmalar…), 3.Kurşun zehirlenmesi, 4.Yanlış ilaç kullanımı, 5.Çevreden gelen maddeler ile zehirlenmeler. Bu faktörlerin her biri çoklu yetersizliklerin oluşumunda tek başına ya da bir arada etkili olabilir. Her bireyde yetersizliklerin şiddeti ve doğası, bu etmenlerin etkileşimine bağlı olarak değişiklik gösterebilir.", "Sharon beş yaşında, hareketli bir kız. Büyükannesiyle vakit geçirmeyi çok seviyor; parmak boyasıyla resim yapmaktan ve ailenin köpeğiyle oynamaktan da hoşlanıyor. Sharon'ın çoklu yetersizliği var. Doğum sırasında yeterince oksijen alamadığı için zihin yetersizliği, hareket güçlüğü ve söylediklerinin anlaşılmasını zorlaştıran bir konuşma bozukluğu bulunuyor. Ama bu, onun durmadan konuşmasına engel değil; anlatacak çok şeyi var. Sharon erken müdahale sürecinde emeklemeyi, ayakta durmayı ve sonunda ortezle (destek aparatı) yürümeyi öğrendi. Sharon’un Hikâyesi", "Psiko-Motor Özellikleri: Çoklu yetersizliği olan bireyler, hareket etme, yürüme, tutma, ekleme, oturma gibi büyük kas becerilerinde ve küçük kas becerilerinde zorluklar yaşayabilmektedirler. Dil-İletişim Özellikleri: Çoklu yetersizliği olan bireyler konuşma dışındaki sembolik olmayan iletişim ögeleri ile iletişim kurabilmektedirler. Bu yöntemler nefes alıp-verme, uzun süreli bakma, el-kol hareketleri, işaretler şeklinde olabilmektedir. Bu yöntemler sembolik olmayıp kişiden kişiye değişen ögeler içerebilmektedir. Bilişsel Özellikleri: Dikkati yöneltme, odaklanma, gözleyerek öğrenme, öğrendiklerini hafızalarında tutma, sentezleme ve genelleme gibi becerilerinde ciddi sorunları olabilmektedir. Çoklu Yetersizliğin Özellikleri", "Sosyal ve Duygusal Özellikleri: Çoklu yetersizliği olan bireyler, sınırlı iletişim ve dil becerileri nedeni ile sosyal ve duygusal gelişim alanlarında ve oyun becerilerinde güçlükler yaşamaktadırlar. Bu güçlükleri ortadan kaldırmak için dil ve konuşma desteği alınabilir, alternatif ve artırıcı destek iletişim araçları kullanılabilir. Davranış Özellikleri: Çoklu yetersizliği olan bireyler, uygun olmayan davranışlar sergileyebilirler. Bu davranışlar genellikle diğerleriyle iletişim kurma konusunda yeterli beceriye sahip olmamalarından veya bir görevi tamamlamak için gerekli olan becerinin eksikliğinden kaynaklanabilmektedir. Kendisine yönelik davranışları genellikle ileriye-geriye sallanma, vücudunu anlamsız bir biçimde hareket ettirme, vücudunun herhangi bir yerine vurma, saç çekme, gözünü ovuşturma, kendini ısırma gibi davranışlardır. Başkasına yönelik olanlar ise başka kişilere fiziksel olarak zarar verme ya da mülke zarar verme şeklinde olabilir.", "Bir çalışmaya göre PIMD'li (İleri Düzeyde Zihinsel ve Çoklu Engellilik) çocuklarda en sık bildirilen sağlık sorunları epilepsi, solunum yolu enfeksiyonları, beslenme güçlükleri, gastroözofageal reflü hastalığı (GÖRH), skolyoz ve görme yetersizliğidir. Bu çalışmada 40-45 farklı sağlık problemi ele alınmıştır. Kısacası çoklu yetersizlik görülen bireylerde birçok farklı sağlık problemi görülebilir. Çoklu yetersizliği olan bireylerin ciddi sağlık problemleri nedeniyle ameliyat olmaları ya da uzun süre hastanede kalmaları gerekebilir. PIMD'li bireylerin IQ düzeyi genel olarak 35'in (çoğunlukla 20-25'in) altındadır. Çoklu Yetersizliğin Sağlık Boyutu", "Tanılama Boyutu (RAM) 1.Değerlendirme 30 dakika ile 1,5 saat arasında sürüyor. Süreyi etkileyen etmenler arasında en sık, bireyin tepki vermemesi ya da yavaş tepki vermesi bulunuyor. 2.Kullanılan formal ve informal araçlar bu bireylere uygun değil. Tanılama genellikle aileden alınan bilgilere ve sağlık raporuna dayanıyor. 3.Öğretmenlerin bu alanda eğitimi yok, bilgileri mesleki deneyimlerine dayanıyor. 4.Tıbbi tanı ile eğitsel tanı birbirinden farklı çıkabiliyor. 5.Okula yerleştirmelerde karar bireyin performansına göre değil, tanısına göre veriliyor. 6.Sağlık sorunu olmayan bireylere de evde eğitim önerilebiliyor. Tıbbi tanısı %90 ve üzerinde olanlara, okula devam edemeyecekleri düşünülerek evde bakım önerildiği belirtilmiş. Antalya’daki 3 RAM’da Yapılan Bir Araştırma Aynı zamanda eğitim sürecinde de farklı değerlendirme yöntemleri kullanılmaktadır.", "Staj Başında Staj Sonunda Öğrencilere Yönelik Duygular Korku/bilinmezlik: 4, Nötr: 2 Mutluluk: 6 Çalışmaya Yönelik Duygular İstekli: 3, Tedirgin: 3 İstekli: 6 Sınıf Ortamını Uygun Bulmayan 4 6 Okul Ortamını Uygun Bulmayan 6 6 Öğretmen Adaylarının Görüşleri Öğretmen adayları, staja başlarken çoklu yetersizliği olan görmeyen öğrencilerden çekindiklerini, bunda daha önce böyle bir deneyim yaşamamış olmalarının ve yanlış bir şey yapma kaygısının etkili olduğunu belirtmiştir. Öğrencileri tanıdıkça bu duygular yerini mutluluğa ve çalışma isteğine bırakmış, adaylar öğrencilerin beklediklerinden çok daha fazlasını öğrenebildiğini görmüştür. Buna karşılık sınıfların küçük olduğunu ve etkinlik yapmaya elverişli olmadığını, teorik derslerin ise daha fazla uygulamayla desteklenmesi gerektiğini ifade etmişlerdir.", "Öğretmenlerin Gözünden Çoklu Yetersizlik Özel eğitim öğretmenlerinin çoklu yetersizliği olan öğrencilere yönelik 83 metafor geliştirdikleri tespit edilmiştir. Bu metaforlar kullanım gerekçelerine göre 13 kategoride toplanmıştır. Bu kategoriler; başkasına bağımlı olma (7), yoğun ilgi ve destek gereksinimi (14), eğitimlerinin iyi planlanması (22), bireysel farklılık (23), eğitimi zor ve sabır gerektirir (21), eşsiz ve biriciktir (9), eğitiminde ilginç deneyimler (7), eğitim önemlidir (14), yetersizlik kombinasyonu (10), hassas-narin-kırılgan oluşları (2), yaşamlarındaki zorluk (8), ihmal edilmeleri (1), masumiyettir (1).", "Yapılan bir araştırmada, görme yetersizliğine başka yetersizliklerin de eşlik ettiği öğrencilerle çalışan 40 öğretmenin uzaktan eğitime dair görüşleri alınmıştır. Öğretmenler bu süreçte birçok sorunla karşılaşmıştır: %82,5'i öğrencinin yetersizlik düzeyi arttıkça daha çok zorlandığını, %72,5'i öğrencilerinin teknolojiye ulaşmakta güçlük çektiğini, %55'i ise sınıftakine benzer bir etkileşim kurmakta zorlandığını belirtmiştir. Buna karşılık öğretmenlerin %82,5'i ailelerle iş birliği kurmuş, %80'i teknoloji kullanma becerisinin geliştiğini ifade etmiştir. Öğretmenlerin neredeyse tamamı bilgisayar ve internet desteği sağlanmasını (%97,5) ve ailelerin uzaktan eğitim konusunda eğitilmesini (%95) önermiştir. Uzaktan eğitimi iyi planlandığında iyi bir seçenek olarak görenlerin oranı %75 olsa da %90'ı bu öğrencilerin yüz yüze eğitim alması gerektiğini düşünmektedir. Uzaktan Eğitim", "Çoklu yetersizliği olan öğrencilere okuma öğretilirken sistematik ipuçlarından yararlanılabilir. Öğrenci okuduğuyla ilgili bir soruyu yanıtlayamadığında öğretmen önce sözel ipucu verir, yetmezse doğru yanıtı gösterir, en son öğrenciyi fiziksel olarak yönlendirir (azdan çoğa ipucu). Sözcük öğretiminde ise bekleme süreli öğretim kullanılabilir: İlk denemede sözcük kartı ve ipucu aynı anda (0 saniye) verilir, sonraki denemelerde araya süre konur. Böylece öğrenci, ipucu gelmeden yanıt verme fırsatı bulur. Öğretim esnasında materyal olarak görseller de kullanılır, bu görsellerin net ve verilmek istenilen bilgiye uygun olması gerekmektedir. Nasıl Öğretiriz?", "Alternatif ve destekleyici iletişim (AAC), konuşmanın yetersiz kaldığı durumlarda iletişimi mümkün kılan tüm yöntemleri kapsar. ‘’Alternatif’’ konuşmanın yerine geçen, ‘’destekleyici’’ ise konuşmayı tamamlayan anlamına gelir. Araçsız Sistemler: Jestler, işaretler, yüz ifadesi, bakış yönlendirme. Her zaman erişilebilir olmaları en büyük avantajlarıdır. Düşük Teknoloji Sistemleri: Resim kartları, iletişim panoları, PECS gibi resim değiş tokuşuna dayanan sistemler. Ucuz, dayanıklı ve pil gerektirmez. Yüksek Teknoloji Sistemleri: Konuşma üreten cihazlar ve tablet uygulamaları. Kelime dağarcığı geniştir ve sesli çıktı, çocuğun tanımadığı kişilerle de iletişim kurmasını sağlar. AAC Nedir?", "Çoklu Kullanım: Çoğu çocuk için doğru yanıt tek bir sistem değil, duruma göre birkaçının birlikte kullanılmasıdır. !!! AAC kullanan bireylerde konuşmanın çoğunlukla arttığı veya korunduğu görülmüş, gerilediğine dair ise bir bulguya rastlanmamıştır. AAC iletişim baskısını azaltarak çocuğun iletişim kurma motivasyonunu artırır. !!!", "Bir araştırmaya göre ağır ve çoklu yetersizliği olan çocukların anneleri, tanıdan sonra şok ve derin üzüntü yaşamıştır. En çok günlük bakımda zorlanmışlar; ulaşım, para ve eğitim süresiyle ilgili sorunlar da yaşamışlardır. Şok: \"Sanki dünyam başıma yıkıldı.\" İçe kapanma: \"…evimizin içinde hep bi sessizlik vardı.\" Acınmaya itiraz: \"…insanların bize acımasına gerek yok.\" Gelecek kaygısı: \"…geleceğin gelmesini istemiyorum.\" Kabullenme: \"…kabullendik, hayatı paylaşmayı öğrendik…\" Ailelerin Yaşadıkları", "Aileye Destek Yapılan bir araştırmaya göre anneler en çok günlük bakımda desteğe ihtiyaç duyarlar. Tanı sonrasında ve gelecek kaygısı yaşadıklarında uzman desteği de almalıdırlar. Yakın çevreden gelen sosyal destek, sorunlarla baş etmeyi kolaylaştırır. Görme yetersizliğine ek yetersizlikleri olan 29 çocuğun annesiyle yapılan bir araştırmada, devletten en çok çoklu yetersizliğe özgü okullar (15 yanıt) ile maddi ve manevi destek (11 yanıt) beklenmiştir.", "YouTube videosunun bağlantısı", "Bilgi yarışması oyununun bağlantısı", "Kaynakça Anonim, 2019, 14. Ünite: Çoklu Yetersizliği Olan Öğrenciler, Özel Eğitime Gereksinimi Olan Öğrenciler ve Özel Eğitim (Ders Sunumu), Ankara Üniversitesi. (s. 5) Bahçıvancıoğlu Yazıcı, A., Akçin, N., 2014, Çoklu Yetersizliği Olan Çocukların Annelerinin Çocuklarının Gelişimlerine İlişkin Görüşlerinin Betimlenmesi, Ahi Evran Üniversitesi Kırşehir Eğitim Fakültesi Dergisi, Kırşehir. (s. 335-349) Demiryürek, P., Bilgiç, H. C., Şafak, P., 2023, Öğretmenlik Uygulamasına Devam Eden Öğretmen Adaylarının Çoklu Yetersizliği Olan Görmeyen Çocuklara Yönelik Görüşleri, Ankara Üniversitesi Eğitim Bilimleri Fakültesi Özel Eğitim Dergisi, Ankara. (s. 365-369) Kizir, M., Çifci Tekinarslan, İ., 2018, Ağır ve Çoklu Yetersizliği (AÇYE) Olan Çocuk Annelerinin Yaşadıkları Sorunların ve Sorunlarla Baş Etme Yöntemlerinin Belirlenmesi, Ankara Üniversitesi Eğitim Bilimleri Fakültesi Özel Eğitim Dergisi, Ankara. (s. 238-245) Knight, V., Browder, D., Agnello, B., Lee, A., 2010, Academic Instruction for Students with Severe Disabilities, Focus on Exceptional Children, Love Publishing, Denver. (s. 4-5) Millî Eğitim Bakanlığı, 2018, Özel Eğitim Hizmetleri Yönetmeliği, Resmî Gazete (Sayı: 30471), Ankara, md. 13-15. Sardohan Yıldırım, A. E., Eldeniz Çetin, M., 2022, Özel Eğitim Öğretmenlerinin Çoklu Yetersizliği Olan Öğrencilere Yönelik Metaforik Algıları, Gazi Eğitim Fakültesi Dergisi, Ankara. (s. 759-761) Şafak, P., Eldeniz Çetin, M., Şen, R., Güngördü, N., 2025, Çoklu Yetersizlik, MEB Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, Ankara. (s. 2-16) Töret, Z., Tiryaki, D., Şafak, P., Kalaylı, M. E., 2025, Görme Yetersizliği Olan Çok Engelli Öğrencilerle Çalışan Öğretmenlerin Uzaktan Eğitime İlişkin Görüş ve Deneyimlerinin İncelenmesi, Bartın Üniversitesi Eğitim Fakültesi Dergisi, Bartın. (s. 589-595)", "Türkiye Büyük Millet Meclisi, 1973, 1739 Sayılı Millî Eğitim Temel Kanunu, Resmî Gazete (Sayı: 14574), Ankara, md. 4-8. U.S. Department of Education, 2006, 34 CFR §300.8(c)(7): Multiple Disabilities, Individuals with Disabilities Education Act (IDEA) Regulations, Washington. Yürekli, M., Şafak, P., 2022, Rehberlik ve Araştırma Merkezlerinde Çalışan Öğretmenlerin Ağır ve Çoklu Yetersizliği Olan Bireylerin Eğitsel Değerlendirme ve Tanılama Süreçlerine İlişkin Görüşleri, Millî Eğitim Özel Eğitim ve Rehberlik Dergisi, MEB, Ankara. (s. 254-271) Zandbelt, L. M., Bakker-van Gijssel, E. J., Coppens, C. H., Draaisma, J. M. T., Geelen, J. M., 2024, Health Problems in Children with Profound Intellectual and Multiple Disabilities: A Scoping Review, European Journal of Pediatrics, Springer Publishing, Berlin. (s. 1-8) Siteler https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm Erişim Tarihi: 12 Aralık 2026 https://nestdanisma.com Erişim Tarihi: 18 Aralık 2026 https://orgm.meb.gov.tr Erişim Tarihi: 19 Aralık 2026 https://ozek2021.aydin.edu.tr/coklu-yetersizlik Erişim Tarihi: 12 Aralık 2026 https://www.parentcenterhub.org/multiple Erişim Tarihi: 12 Aralık 2026 https://riikibara-a11y.github.io/cokluyetersizlikoyun Yapım Tarihi: 20 Aralık 2026 https://www.youtube.com/watch?v=_ZUbAJrpYwU Yapım Tarihi: 10 Aralık 2026", "DİNLEDİĞİNİZ İÇİN TEŞEKKÜRLER"];
+const SLAYT_BAG={25:'<a class="su-bag" href="https://www.youtube.com/watch?v=_ZUbAJrpYwU" target="_blank" rel="noopener" aria-label="Videoyu YouTube\'da aç"></a>',26:'<button class="su-bag" data-oyun aria-label="Oyunu aç"></button>'};
+const SLAYT_SAYI=SLAYT_METIN.length,EFEKT_ARALIK=8;
+// Her efekt [giden, gelen] karelerini verir; y ileride 1, geride -1, g sahne genişliği
+const EFEKTLER=[
+  y=>[[{transform:'none',opacity:1},{transform:`translateX(${-y*30}%)`,opacity:0}],[{transform:`translateX(${y*100}%)`,opacity:.4},{transform:'none',opacity:1}]], // kayma + solma
+  y=>{const c=[{transform:'rotateY(0deg)',transformOrigin:'0 50%'},{transform:'rotateY(-100deg)',transformOrigin:'0 50%'}],a=[{opacity:.4},{opacity:1}];return y>0?[c,a]:[a.reverse(),c.reverse()]}, // sayfa çevirme
+  y=>[[{transform:'none',opacity:1},{transform:`scale(${y>0?1.35:.75})`,opacity:0}],[{transform:`scale(${y>0?.75:1.35})`,opacity:0},{transform:'none',opacity:1}]], // yakınlaşma
+  (y,g)=>{const k=a=>({transform:`translateZ(${-g/2}px) rotateY(${a}deg) translateZ(${g/2}px)`});return[[k(0),k(-90*y)],[k(90*y),k(0)]]}, // küp
+];
+let slaytNo=1,slaytGorunen=0,slaytSira=0;const slaytBellek={};
+function slaytYukle(n){
+  if(n<1||n>SLAYT_SAYI)return;
+  return slaytBellek[n]??=(async()=>{const im=new Image();im.src=`sunum/${String(n).padStart(2,'0')}.webp`;im.alt=SLAYT_METIN[n-1];im.draggable=false;await im.decode();return im})().catch(h=>{delete slaytBellek[n];throw h});
+}
+function slaytAc(){if(!slaytGorunen)slaytGit(slaytNo)}
+async function slaytGit(n){
+  n=Math.max(1,Math.min(SLAYT_SAYI,n));if(n==slaytNo&&n==slaytGorunen)return;
+  const sira=++slaytSira,sahne=$('#su-sahne');slaytNo=n;
+  $('#su-no').textContent=`${n} / ${SLAYT_SAYI}`;$('#su-geri').disabled=n==1;$('#su-ileri').disabled=n==SLAYT_SAYI;
+  let im;try{im=await slaytYukle(n)}catch{if(sira==slaytSira){sahne.innerHTML='<p id="su-hata">Slayt yüklenemedi, bağlantıyı kontrol edip yeniden dene</p>';slaytGorunen=0}return}
+  if(sira!=slaytSira)return;
+  const eski=slaytGorunen,giden=eski?[...sahne.children].pop():null,gelen=document.createElement('div');
+  gelen.className='su-kat';gelen.append(im);gelen.insertAdjacentHTML('beforeend',SLAYT_BAG[n]||'');
+  sahne.getAnimations({subtree:true}).forEach(a=>a.cancel());sahne.replaceChildren(...(giden?[giden,gelen]:[gelen]));slaytGorunen=n;
+  [n+1,n+2,n-1].forEach(k=>slaytYukle(k)?.catch(()=>{}));
+  if(!giden||sakin||eski==n){giden?.remove();return}
+  const y=n>eski?1:-1,tur=Math.floor((Math.max(n,eski)-1)/EFEKT_ARALIK)%EFEKTLER.length,[a,b]=EFEKTLER[tur](y,sahne.clientWidth);
+  const ayar={duration:tur%2?700:500,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
+  giden.inert=true;giden.style.zIndex=tur==1&&y>0?1:0;sahne.dataset.efekt=tur;
+  giden.animate(a,ayar);const son=gelen.animate(b,ayar);son.onfinish=()=>{giden.remove();son.cancel()};
+}
+function slaytTus(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const n={ArrowRight:slaytNo+1,PageDown:slaytNo+1,ArrowLeft:slaytNo-1,PageUp:slaytNo-1,Home:1,End:SLAYT_SAYI}[e.key]??(e.key==' '&&!e.target.closest('button,a')?slaytNo+1:0);
+  if(n||e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();slaytGit(n)}
+}
+$('#su-geri').onclick=()=>slaytGit(slaytNo-1);$('#su-ileri').onclick=()=>slaytGit(slaytNo+1);
+$('#su-tam').hidden=!document.fullscreenEnabled;
+$('#su-tam').onclick=()=>document.fullscreenElement==$('#s-sunum')?document.exitFullscreen():$('#s-sunum').requestFullscreen().catch(()=>{});
+{const s=$('#su-sahne');let bas=null,kaydi=false;
+  s.onpointerdown=e=>{bas=e.isPrimary?[e.clientX,e.clientY]:null;kaydi=false};
+  s.onpointerup=e=>{if(!bas)return;const x=e.clientX-bas[0],d=e.clientY-bas[1];bas=null;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(d)){kaydi=true;slaytGit(slaytNo+(x<0?1:-1))}};
+  s.onpointercancel=()=>bas=null;
+  s.onclick=e=>{if(kaydi){kaydi=false;e.preventDefault();return}
+    if(e.target.closest('[data-oyun]')){if(document.fullscreenElement)document.exitFullscreen();sekme('oyun',true);return}
+    if(e.target.closest('a'))return;const r=s.getBoundingClientRect();slaytGit(slaytNo+(e.clientX-r.left<r.width*.3?-1:1))}}
 </script>
 </body>
 </html>
